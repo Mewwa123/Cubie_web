@@ -1,0 +1,239 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+import { IntentLink as Link } from "@/components/ui/IntentLink";
+import { Container } from "@/components/layout/Container";
+import { MaterialSwatches, FinishPicker } from "@/components/ui/Swatches";
+import { AvailabilityPill } from "@/components/ui/AvailabilityPill";
+import { EnquiryActions, WhatsAppButton } from "@/components/ui/EnquiryActions";
+import { ProductCard } from "@/components/ui/ProductCard";
+import { ProductCanvas } from "@/components/three/dynamic";
+import { DEFAULT_COLORWAY, MATERIALS_BY_ID, type MaterialId } from "@/lib/materials";
+import {
+  FINISHES,
+  getRelated,
+  photographedFinishes,
+  photosFor,
+  priceFor,
+  priceLabel,
+  type Finish,
+  type Product,
+} from "@/lib/products";
+import { enquiryLinks } from "@/lib/shop";
+
+/**
+ * Product page: photos first, then the finish choice and the enquiry.
+ *
+ * Picking a finish swaps to that finish's photos. If a finish hasn't been
+ * photographed yet, the other finish's photos stay up with a small note saying
+ * what they show — so a piece can be listed from a single good photo.
+ *
+ * If the product has a 3D model, a "View in 3D" tab adds the live viewer.
+ */
+export function ProductDetail({ product }: { product: Product }) {
+  const [finish, setFinish] = useState<Finish>(photographedFinishes(product)[0] ?? "printed");
+  const [material, setMaterial] = useState<MaterialId | undefined>(product.model?.defaultMaterial);
+  const [view, setView] = useState<"photos" | "3d">("photos");
+  const [photoIndex, setPhotoIndex] = useState(0);
+
+  const { photos, shownAs } = photosFor(product, finish);
+  const current = photos[Math.min(photoIndex, photos.length - 1)];
+  const handPainted = finish === "hand-painted";
+  const soldOut = product.availability === "sold-out";
+  const related = getRelated(product.id, 4);
+
+  const chooseFinish = (next: Finish) => {
+    setFinish(next);
+    setPhotoIndex(0);
+  };
+
+  // Rebuilt every render, so the links always match the current choices.
+  const enquiry = {
+    product,
+    finish,
+    price: priceFor(product, finish),
+    materialName: material ? MATERIALS_BY_ID[material].name : undefined,
+  };
+
+  return (
+    // Extra bottom padding on phones clears the sticky enquiry bar.
+    <div className="pt-20 pb-28 sm:pb-0 lg:pt-24">
+      <Container>
+        <Link
+          href="/shop"
+          className="inline-flex items-center gap-1.5 text-sm text-bone-faint transition-colors hover:text-bone"
+        >
+          <span aria-hidden>←</span> Shop
+        </Link>
+
+        <div className="mt-6 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+          {/* ------------------------------ Gallery ----------------------------- */}
+          <div className="lg:sticky lg:top-24 lg:self-start">
+            {product.model && (
+              <div className="mb-3 inline-flex rounded-full bg-white/[0.06] p-1" role="tablist">
+                {(["photos", "3d"] as const).map((v) => (
+                  <button
+                    key={v}
+                    type="button"
+                    role="tab"
+                    aria-selected={view === v}
+                    onClick={() => setView(v)}
+                    className={`h-8 rounded-full px-4 text-sm font-medium transition-colors ${
+                      view === v ? "bg-bone text-void" : "text-bone-dim hover:text-bone"
+                    }`}
+                  >
+                    {v === "photos" ? "Photos" : "View in 3D"}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-graphite">
+              {view === "3d" && product.model ? (
+                <ProductCanvas
+                  className="absolute inset-0"
+                  model={product.model}
+                  material={material ?? product.model.defaultMaterial}
+                  color={DEFAULT_COLORWAY.hex}
+                />
+              ) : current ? (
+                <Image
+                  // Keyed so switching finish cross-fades rather than snapping.
+                  key={current}
+                  src={current}
+                  alt={`${product.name} — ${FINISHES[shownAs].name.toLowerCase()}`}
+                  fill
+                  preload
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover motion-safe:animate-[fade-in_0.4s_ease-out_both] motion-safe:opacity-0"
+                />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center text-sm text-bone-faint">
+                  Photo coming soon
+                </div>
+              )}
+
+              {view === "photos" && current && (
+                <span className="absolute top-4 left-4 rounded-full bg-void/60 px-3 py-1 text-xs font-medium text-bone backdrop-blur-sm">
+                  {FINISHES[shownAs].name}
+                </span>
+              )}
+            </div>
+
+            {view === "photos" && photos.length > 1 && (
+              <div className="mt-3 flex gap-3">
+                {photos.map((src, i) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => setPhotoIndex(i)}
+                    aria-label={`Photo ${i + 1}`}
+                    aria-current={i === photoIndex}
+                    className={`relative h-20 w-16 overflow-hidden rounded-xl ring-2 transition ${
+                      i === photoIndex ? "ring-accent" : "ring-transparent opacity-60 hover:opacity-100"
+                    }`}
+                  >
+                    <Image src={src} alt="" fill sizes="64px" className="object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {view === "photos" && shownAs !== finish && (
+              <p className="mt-3 text-sm text-bone-faint">
+                {finish === "hand-painted"
+                  ? "Photo shows the plain 3D print — we can hand-paint it for you."
+                  : "Photo shows the hand-painted version — also available as a plain 3D print."}
+              </p>
+            )}
+          </div>
+
+          {/* ------------------------------ Details ----------------------------- */}
+          <div className="lg:py-2">
+            <AvailabilityPill availability={product.availability} />
+
+            <h1 className="font-display mt-4 text-4xl leading-[1.05] font-semibold tracking-[-0.025em] text-balance sm:text-5xl">
+              {product.name}
+            </h1>
+            <p className="mt-3 text-lg text-bone-dim">{product.tagline}</p>
+
+            <p className="font-display mt-6 text-2xl">{priceLabel(product, finish)}</p>
+
+            <p className="mt-6 leading-relaxed text-bone-dim text-pretty">{product.description}</p>
+
+            <div className="mt-10 space-y-8">
+              <div>
+                <h2 className="mb-3 text-sm font-medium">Finish</h2>
+                <FinishPicker value={finish} onChange={chooseFinish} />
+              </div>
+
+              {product.model && material && (
+                <div>
+                  <h2 className="mb-3 text-sm font-medium">Material</h2>
+                  <MaterialSwatches
+                    available={product.model.materials}
+                    value={material}
+                    onChange={setMaterial}
+                  />
+                </div>
+              )}
+            </div>
+
+            <div className="mt-10">
+              <EnquiryActions context={enquiry} />
+              <p className="mt-4 text-sm leading-relaxed text-bone-faint">
+                {soldOut
+                  ? "Not available right now — message us and we'll let you know when it's back."
+                  : handPainted && priceFor(product, finish) == null
+                    ? "Hand-painting is quoted per piece. Tell us what you have in mind and we'll confirm the price and lead time."
+                    : handPainted
+                      ? "Painted by hand to order. Message us to confirm the lead time and delivery."
+                    : "Made to order. Message us and we'll confirm the price, lead time and delivery."}
+              </p>
+            </div>
+
+            {product.details && product.details.length > 0 && (
+              <dl className="mt-10 divide-y divide-white/[0.06] border-t border-white/[0.06]">
+                {product.details.map((d) => (
+                  <div key={d.label} className="flex justify-between gap-6 py-3.5 text-sm">
+                    <dt className="text-bone-faint">{d.label}</dt>
+                    <dd className="text-right text-bone">{d.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        </div>
+
+        {related.length > 0 && (
+          <section className="py-20 lg:py-28">
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">
+              You might also like
+            </h2>
+            <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-6 lg:grid-cols-4">
+              {related.map((item) => (
+                <ProductCard key={item.id} product={item} sizes="(min-width: 1024px) 22vw, 46vw" />
+              ))}
+            </div>
+          </section>
+        )}
+      </Container>
+
+      {/* Sticky enquiry bar on phones */}
+      <div className="fixed inset-x-0 bottom-0 z-40 bg-void/85 px-5 py-3 backdrop-blur-xl sm:hidden">
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="font-display truncate text-sm font-medium">{product.name}</p>
+            <p className="text-xs text-bone-faint">
+              {FINISHES[finish].name} · {priceLabel(product, finish)}
+            </p>
+          </div>
+          <WhatsAppButton href={enquiryLinks(enquiry).whatsapp} size="md" className="shrink-0">
+            {soldOut ? "Ask" : "Ask us"}
+          </WhatsAppButton>
+        </div>
+      </div>
+    </div>
+  );
+}

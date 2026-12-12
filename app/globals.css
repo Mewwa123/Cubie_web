@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Cubie design tokens
+   Tailwind v4 has no tailwind.config.ts — the theme lives here in `@theme`.
+   Every token below becomes a utility (e.g. `--color-accent` -> `bg-accent`).
+--------------------------------------------------------------------------- */
+@theme {
+  /* Palette taken from the logo (public/brand/cubie-logo.png).
+     Surfaces are deep navy — the darkest blue in the logo's eye — so the
+     brand blues read as light coming out of the page. */
+  --color-void: #050b1a;
+  --color-charcoal: #0a1427;
+  --color-graphite: #0f1c35;
+  --color-slate-edge: #1a2a4a;
+  --color-steel: #27395f;
+
+  /* Text: cool whites with a hint of blue */
+  --color-bone: #eef3ff;
+  --color-bone-dim: #a6b4d0;
+  --color-bone-faint: #6f7f9e;
+
+  /* Brand blues, straight from the logo */
+  --color-accent: #5f9cff; /* the wordmark */
+  --color-accent-hot: #8fb9ff; /* hover state */
+  --color-sky: #9dc3ff; /* the light top wave */
+  --color-accent-deep: #003384; /* the eye */
+
+  /* Status: green for "in stock", kept clear of the brand blues */
+  --color-success: #5ee6a8;
+
+  /* WhatsApp's own green — recognisable on sight, which is the point */
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hot: #3ae07a;
+
+  /* Two families only: display + body. Wired up from next/font in layout. */
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Extra-small breakpoint for 375px phones */
+  --breakpoint-xs: 22.5rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-void);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  /* Never let a wide 3D canvas push the page sideways */
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-void);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Canvases leave vertical page scrolling to the browser unless a viewer
+   explicitly claims the gesture (see components/three/Scene.tsx). */
+canvas {
+  display: block;
+  touch-action: pan-y;
+}
+
+/* ---------------------------------------------------------------------------
+   Motifs — used sparingly
+--------------------------------------------------------------------------- */
+
+/* Printer bed grid. Only behind the hero model and the product viewer. */
+.bedgrid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* The logo's light-to-deep sweep, for one highlighted phrase per page at most */
+.text-gradient-brand {
+  background: linear-gradient(100deg, var(--color-sky) 0%, var(--color-accent) 60%, #3d7ff0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Horizontal chip rows stay swipeable on touch without a visible scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Branded loading line: a nozzle laying down filament */
+@keyframes extrude {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+.animate-extrude {
+  animation: extrude 1.4s var(--ease-out-expo) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-extrude {
+    animation: none;
+  }
+}
+
+/* Gentle hover-in-place, used by the hero's static fallback logo. */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Hero entrance. Pure CSS, so it starts on first paint — no waiting for
+   JavaScript to download or hydrate. */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes fade-up {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Hero backdrop: faint drifting specks, shown in the server HTML until the 3D
+   intro cross-fades in. Same pale blue as the intro's flying particles, so the
+   hand-over to the vortex is seamless. Two tiles at different sizes and speeds
+   give a little parallax.
+--------------------------------------------------------------------------- */
+.hero-dust {
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 18%, rgba(157, 195, 255, 0.55), transparent 100%),
+    radial-gradient(1px 1px at 37% 72%, rgba(157, 195, 255, 0.45), transparent 100%),
+    radial-gradient(1.6px 1.6px at 61% 34%, rgba(95, 156, 255, 0.5), transparent 100%),
+    radial-gradient(1.1px 1.1px at 83% 81%, rgba(157, 195, 255, 0.4), transparent 100%),
+    radial-gradient(1.3px 1.3px at 92% 12%, rgba(95, 156, 255, 0.45), transparent 100%),
+    radial-gradient(1px 1px at 27% 51%, rgba(157, 195, 255, 0.35), transparent 100%),
+    radial-gradient(1.2px 1.2px at 71% 59%, rgba(157, 195, 255, 0.4), transparent 100%),
+    radial-gradient(1px 1px at 48% 8%, rgba(95, 156, 255, 0.35), transparent 100%);
+  background-size: 260px 260px;
+  animation: dust-drift 60s linear infinite;
+}
+.hero-dust--far {
+  background-size: 170px 170px;
+  opacity: 0.55;
+  animation-duration: 95s;
+  animation-direction: reverse;
+}
+@keyframes dust-drift {
+  to {
+    background-position: 260px -520px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-dust {
+    animation: none;
+  }
+}
+
+/* "What we make": the active option's bar fills until the next switch. */
+@keyframes fill-down {
+  from {
+    height: 0%;
+  }
+  to {
+    height: 100%;
+  }
+}

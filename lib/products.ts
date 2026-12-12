@@ -1,0 +1,254 @@
+import type { MaterialId } from "./materials";
+
+/**
+ * The catalogue.
+ *
+ * Each product is shown with real photos (in /public/photos), grouped by
+ * finish — a plain 3D print and/or a hand-painted one. If a finish has no
+ * photos yet, the product page shows the other finish's photos with a note,
+ * so you can list a piece as soon as you have one good picture of it.
+ *
+ * Optional extras per product:
+ *   prices — in LKR, one per finish (hand-painting costs more). Leave a
+ *            finish's price out and that finish shows "Price on request"
+ *   model  — a 3D model; when present, the product page adds a live viewer
+ *            (see public/models/README.md for adding .glb files)
+ *
+ * Names are kept descriptive rather than using character or franchise names,
+ * which can't be used commercially without a licence.
+ */
+
+export type ProductCategory = "anime" | "gaming";
+
+/**
+ * Whether the shop can hand this over today.
+ *   in-stock      — finished and ready to go
+ *   made-to-order — we print (and paint) it when you ask
+ *   sold-out      — stays listed, but the enquiry asks when it's back
+ */
+export type Availability = "in-stock" | "made-to-order" | "sold-out";
+
+/**
+ * How a piece is finished. Every product can be ordered either way.
+ *   printed      — straight from the printer, cleaned up by hand
+ *   hand-painted — painted by hand after printing; quoted per piece
+ */
+export type Finish = "printed" | "hand-painted";
+
+/** Procedural stand-ins for the optional 3D viewer. */
+export type ProceduralShape =
+  | "voxel-cube"
+  | "torus-knot"
+  | "gear"
+  | "vase"
+  | "lattice"
+  | "planter"
+  | "bracket"
+  | "icosa";
+
+/** Optional live 3D model for a product. */
+export interface ProductModel3D {
+  /** Fallback geometry if `path` is missing or fails to load. */
+  shape: ProceduralShape;
+  /** A .glb in /public/models — e.g. exported from the STL you print from. */
+  path?: string;
+  materials: MaterialId[];
+  defaultMaterial: MaterialId;
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  category: ProductCategory;
+  availability: Availability;
+  /**
+   * Prices in LKR, per finish — e.g. { printed: 4500, "hand-painted": 9500 }.
+   * Any finish left out shows "Price on request".
+   */
+  prices?: Partial<Record<Finish, number>>;
+  /** Photos per finish, first one is the main image for that finish. */
+  photos: Partial<Record<Finish, string[]>>;
+  /** Grid and link-preview image. Defaults to the first photo. */
+  image?: string;
+  /** Optional facts for the details list, e.g. { label: "Height", value: "about 20 cm" }. */
+  details?: Array<{ label: string; value: string }>;
+  model?: ProductModel3D;
+  featured?: boolean;
+}
+
+export const CATEGORY_LABELS: Record<ProductCategory, string> = {
+  anime: "Anime figures",
+  gaming: "Game figures",
+};
+
+export const FINISHES: Record<Finish, { name: string; blurb: string }> = {
+  printed: {
+    name: "3D printed",
+    blurb: "Clean and precise, straight from the printer — supports removed and edges tidied by hand.",
+  },
+  "hand-painted": {
+    name: "Hand-painted",
+    blurb:
+      "Painted by hand after printing, with the detail brought out brush by brush. Every piece is one of a kind.",
+  },
+};
+
+export const AVAILABILITY_LABELS: Record<Availability, string> = {
+  "in-stock": "In stock",
+  "made-to-order": "Made to order",
+  "sold-out": "Sold out",
+};
+
+export const PRODUCTS: Product[] = [
+  {
+    id: "winged-demon-swordsman",
+    name: "Winged Demon Swordsman",
+    tagline: "Torn wings, horns and a giant sword",
+    description:
+      "A dramatic battle pose with jagged wings, flame-like trails and an oversized sword planted in a rocky base. Packed with fine detail — every wing edge and flame curl prints crisp. Choose it as a clean print, or hand-painted with deep reds and blacks on the wings and a weathered finish on the blade.",
+    category: "anime",
+    availability: "made-to-order",
+    photos: {
+      printed: ["/photos/winged-swordsman-printed.webp"],
+      "hand-painted": ["/photos/winged-swordsman-painted.webp"],
+    },
+    image: "/photos/winged-swordsman-painted.webp",
+    featured: true,
+  },
+  {
+    id: "blade-agent",
+    name: "Agent with Floating Blade",
+    tagline: "A blade hovering above her hand",
+    description:
+      "A tactical agent mid-pose, a throwing blade suspended above her open hand and a rifle at her side. Shown here as a printed piece with a dry-brushed metallic finish that picks out every fold. Also available fully hand-painted.",
+    category: "gaming",
+    availability: "made-to-order",
+    photos: { printed: ["/photos/blade-agent-printed.webp"] },
+    featured: true,
+  },
+  {
+    id: "green-haired-swordsman",
+    name: "Green-Haired Swordsman",
+    tagline: "Blade over the shoulder, waves at his feet",
+    description:
+      "A swordsman resting his blade across his shoulders, long coat flowing over a crashing-wave base. Hand-painted with skin tones, a deep green coat and a purple wave base.",
+    category: "anime",
+    availability: "made-to-order",
+    photos: { "hand-painted": ["/photos/green-haired-swordsman.webp", "/photos/painted-collection.webp"] },
+    featured: true,
+  },
+  {
+    id: "red-haired-captain",
+    name: "Red-Haired Captain",
+    tagline: "Long coat, open shirt, hat in hand",
+    description:
+      "A captain in a long black coat holding a straw hat, with patterned trousers and boots. Hand-painted, with gold detail picked out on the trousers.",
+    category: "anime",
+    availability: "made-to-order",
+    photos: { "hand-painted": ["/photos/red-haired-captain.webp", "/photos/painted-collection.webp"] },
+    featured: true,
+  },
+  {
+    id: "yellow-jacket-agent",
+    name: "Agent in Yellow Jacket",
+    tagline: "Beanie, goggles and a puffer jacket",
+    description:
+      "A tall standing figure in a bold puffer jacket, beanie and round goggles, arms crossed. Hand-painted with bright, saturated tones that make it a real shelf centrepiece.",
+    category: "gaming",
+    availability: "made-to-order",
+    photos: { "hand-painted": ["/photos/yellow-jacket-agent.webp", "/photos/painted-collection.webp"] },
+  },
+  {
+    id: "seated-gunslinger",
+    name: "Seated Gunslinger",
+    tagline: "Hat, cape and a relaxed pose",
+    description:
+      "A figure perched on a rock in a wide-brimmed hat and flowing cape, gloves and boots picked out by hand. A great piece for a shelf edge.",
+    category: "anime",
+    availability: "made-to-order",
+    photos: { "hand-painted": ["/photos/seated-gunslinger.webp", "/photos/painted-collection.webp"] },
+  },
+  {
+    id: "robot-turret",
+    name: "Robot Turret",
+    tagline: "Four legs and a cannon",
+    description:
+      "A walking robot turret with a chunky cannon body on four mechanical legs. Hand-painted in dark metal tones with bright accents.",
+    category: "gaming",
+    availability: "made-to-order",
+    photos: { "hand-painted": ["/photos/robot-turret.webp", "/photos/painted-collection.webp"] },
+  },
+];
+
+export function getProduct(id: string): Product | undefined {
+  return PRODUCTS.find((p) => p.id === id);
+}
+
+export function getFeatured(): Product[] {
+  return PRODUCTS.filter((p) => p.featured);
+}
+
+export function getRelated(id: string, limit = 3): Product[] {
+  const current = getProduct(id);
+  if (!current) return PRODUCTS.slice(0, limit);
+  const sameCategory = PRODUCTS.filter((p) => p.id !== id && p.category === current.category);
+  const rest = PRODUCTS.filter((p) => p.id !== id && p.category !== current.category);
+  return [...sameCategory, ...rest].slice(0, limit);
+}
+
+/** The finishes a product has photos for, hand-painted first. */
+export function photographedFinishes(product: Product): Finish[] {
+  return (["hand-painted", "printed"] as Finish[]).filter((f) => product.photos[f]?.length);
+}
+
+/**
+ * Photos to show for a finish. If that finish hasn't been photographed yet,
+ * returns the other finish's photos and says so via `shownAs`.
+ */
+export function photosFor(product: Product, finish: Finish): { photos: string[]; shownAs: Finish } {
+  const own = product.photos[finish];
+  if (own?.length) return { photos: own, shownAs: finish };
+  const other: Finish = finish === "printed" ? "hand-painted" : "printed";
+  return { photos: product.photos[other] ?? [], shownAs: other };
+}
+
+/** Grid / link-preview image. */
+export function cardImage(product: Product): string | undefined {
+  return product.image ?? product.photos["hand-painted"]?.[0] ?? product.photos.printed?.[0];
+}
+
+/** Sri Lankan rupees, whole numbers: 4500 → "LKR 4,500". */
+export function formatPrice(lkr: number): string {
+  return `LKR ${Math.round(lkr).toLocaleString("en-US")}`;
+}
+
+/** The price for one finish, if set. */
+export function priceFor(product: Product, finish: Finish): number | undefined {
+  return product.prices?.[finish];
+}
+
+/** Cheapest price across finishes, if any are set. */
+export function lowestPrice(product: Product): number | undefined {
+  const values = Object.values(product.prices ?? {}).filter((v): v is number => v != null);
+  return values.length ? Math.min(...values) : undefined;
+}
+
+/**
+ * Price text.
+ *  - With a finish: that finish's price, e.g. "LKR 9,500".
+ *  - Without (grid cards): "From LKR 4,500" when the finishes differ,
+ *    or the single price when there's only one.
+ *  - "Price on request" when nothing is set.
+ */
+export function priceLabel(product: Product, finish?: Finish): string {
+  if (finish) {
+    const price = priceFor(product, finish);
+    return price != null ? formatPrice(price) : "Price on request";
+  }
+  const values = Object.values(product.prices ?? {}).filter((v): v is number => v != null);
+  if (!values.length) return "Price on request";
+  const min = Math.min(...values);
+  return values.some((v) => v !== min) ? `From ${formatPrice(min)}` : formatPrice(min);
+}
