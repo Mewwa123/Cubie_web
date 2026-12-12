@@ -202,7 +202,23 @@ public/models/              # drop .glb files here
 
 ```bash
 npm run dev      # development server
-npm run build    # production build
-npm run start    # serve the production build
+npm run build    # static build into out/
 npm run lint     # eslint
 ```
+
+## Hosting (GitHub Pages)
+
+The site is fully static (`output: "export"` in `next.config.ts`), so `npm run build`
+writes plain HTML/CSS/JS to `out/` that any static host can serve.
+
+It deploys to GitHub Pages automatically: every push to `main` runs
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the site and
+publishes it to `https://<user>.github.io/<repo>/`.
+
+- **One-time setup:** repo **Settings → Pages → Source: GitHub Actions**.
+- **Sub-path:** Pages serves a project site under `/<repo>`, so the workflow sets
+  `NEXT_PUBLIC_BASE_PATH`. Images go through [`lib/image-loader.ts`](lib/image-loader.ts),
+  which adds it; any asset loaded by plain URL (like `LOGO_TEXTURE` in `lib/brand.ts`) must
+  add it too.
+- **Custom domain:** if you point a domain at it, the site is served from `/`, so remove
+  the `NEXT_PUBLIC_BASE_PATH` line from the workflow.
