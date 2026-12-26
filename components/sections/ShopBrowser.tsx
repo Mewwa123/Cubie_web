@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ProductGrid } from "@/components/ui/ProductGrid";
 import { Select } from "@/components/ui/Select";
+import { Button } from "@/components/ui/Button";
 import {
   OTHER_SERIES,
   PRODUCTS,
@@ -23,7 +24,12 @@ const SERIES = seriesList();
 
 /** "all", or a series name from SERIES. */
 type Filter = string;
-type Sort = "featured" | "hand-painted" | "price-asc" | "price-desc" | "in-stock";
+type Sort =
+  | "featured"
+  | "hand-painted"
+  | "price-asc"
+  | "price-desc"
+  | "in-stock";
 
 // Price sorts only appear once at least one product has a price.
 const HAS_PRICES = PRODUCTS.some((p) => lowestPrice(p) != null);
@@ -40,9 +46,17 @@ const SORTS: Array<{ id: Sort; label: string }> = [
 ];
 
 /** Sorts on each product's cheapest price; unpriced ones go last either way. */
-const priceOf = (p: (typeof PRODUCTS)[number], missing: number) => lowestPrice(p) ?? missing;
+const priceOf = (p: (typeof PRODUCTS)[number], missing: number) =>
+  lowestPrice(p) ?? missing;
 
-const STOCK_ORDER = { "in-stock": 0, "made-to-order": 1, "sold-out": 2 } as const;
+/** Products shown at first, and added per "Show more" click. 12 fills 2, 3 and 4 columns evenly. */
+const PAGE_SIZE = 12;
+
+const STOCK_ORDER = {
+  "in-stock": 0,
+  "made-to-order": 1,
+  "sold-out": 2,
+} as const;
 
 export function ShopBrowser() {
   const searchParams = useSearchParams();
@@ -52,6 +66,17 @@ export function ShopBrowser() {
     SERIES.find((name) => seriesSlug(name) === fromUrl) ?? "all",
   );
   const [sort, setSort] = useState<Sort>("featured");
+  const [visible, setVisible] = useState(PAGE_SIZE);
+
+  // A new filter or sort starts again from the first page.
+  const chooseFilter = (next: Filter) => {
+    setFilter(next);
+    setVisible(PAGE_SIZE);
+  };
+  const chooseSort = (next: Sort) => {
+    setSort(next);
+    setVisible(PAGE_SIZE);
+  };
 
   const products = useMemo(() => {
     const list =
@@ -63,20 +88,25 @@ export function ShopBrowser() {
       case "price-asc":
         return list.sort((a, b) => priceOf(a, Infinity) - priceOf(b, Infinity));
       case "price-desc":
-        return list.sort((a, b) => priceOf(b, -Infinity) - priceOf(a, -Infinity));
+        return list.sort(
+          (a, b) => priceOf(b, -Infinity) - priceOf(a, -Infinity),
+        );
       case "hand-painted": {
         const painted = (p: (typeof list)[number]) =>
           photographedFinishes(p).includes("hand-painted") ? 0 : 1;
         return list.sort((a, b) => painted(a) - painted(b));
       }
       case "in-stock":
-        return list.sort((a, b) => STOCK_ORDER[a.availability] - STOCK_ORDER[b.availability]);
+        return list.sort(
+          (a, b) => STOCK_ORDER[a.availability] - STOCK_ORDER[b.availability],
+        );
       default:
         // Featured first, sold-out last, otherwise catalogue order.
         return list.sort(
           (a, b) =>
             Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
-            Number(a.availability === "sold-out") - Number(b.availability === "sold-out"),
+            Number(a.availability === "sold-out") -
+              Number(b.availability === "sold-out"),
         );
     }
   }, [filter, sort]);
@@ -99,7 +129,7 @@ export function ShopBrowser() {
               type="button"
               role="tab"
               aria-selected={active}
-              onClick={() => setFilter(option)}
+              onClick={() => chooseFilter(option)}
               className={`h-10 shrink-0 rounded-full px-4 text-sm font-medium transition-colors duration-200 ${
                 active
                   ? "bg-bone text-void"
@@ -116,16 +146,37 @@ export function ShopBrowser() {
           "Sort by" label always shown so the menu explains itself. */}
       <div className="mt-5 flex items-center justify-between gap-4">
         <p className="text-sm text-bone-faint" aria-live="polite">
-          {products.length} {products.length === 1 ? "piece" : "pieces"}
+          {products.length > visible
+            ? `Showing ${visible} of ${products.length} pieces`
+            : `${products.length} ${products.length === 1 ? "piece" : "pieces"}`}
         </p>
 
         <div className="flex items-center gap-2.5 text-sm text-bone-faint">
           <span aria-hidden>Sort by</span>
-          <Select label="Sort by" value={sort} options={SORTS} onChange={setSort} />
+          <Select
+            label="Sort by"
+            value={sort}
+            options={SORTS}
+            onChange={chooseSort}
+          />
         </div>
       </div>
 
-      <ProductGrid products={products} className="mt-6" />
+      <ProductGrid products={products.slice(0, visible)} className="mt-6" />
+
+      {products.length > visible && (
+        <div className="mt-10 flex justify-center sm:mt-12">
+          <Button
+            variant="secondary"
+            onClick={() => setVisible((v) => v + PAGE_SIZE)}
+          >
+            Show more
+            <span className="text-bone-faint">
+              ({Math.min(PAGE_SIZE, products.length - visible)} more)
+            </span>
+          </Button>
+        </div>
+      )}
     </>
   );
 }
