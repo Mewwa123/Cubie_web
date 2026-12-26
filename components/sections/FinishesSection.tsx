@@ -7,6 +7,7 @@ import { Container } from "@/components/layout/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { ButtonLink, ArrowRight } from "@/components/ui/Button";
 import type { Finish } from "@/lib/products";
+import { blurProps } from "@/lib/photo-blur";
 
 /**
  * "What we make" — the same figure shown plain and hand-painted, in one frame.
@@ -145,6 +146,7 @@ export function FinishesSection() {
             {/* Under: the plain print */}
             <Image
               src={OPTIONS[0].image}
+              {...blurProps(OPTIONS[0].image)}
               alt={OPTIONS[0].alt}
               fill
               sizes="(min-width: 1024px) 45vw, 90vw"
@@ -163,6 +165,7 @@ export function FinishesSection() {
             >
               <Image
                 src={OPTIONS[1].image}
+                {...blurProps(OPTIONS[1].image)}
                 alt={OPTIONS[1].alt}
                 fill
                 sizes="(min-width: 1024px) 45vw, 90vw"

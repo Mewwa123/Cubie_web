@@ -246,8 +246,9 @@ export default function LogoHero() {
     // whenever the canvas pauses (frameloop "never" while scrolled away), so
     // timing the intro on it made it replay on scrolling back to the top.
     const now = wallClock();
-    if (startedAt.current === null) startedAt.current = now;
-    const t = reducedMotion ? 999 : now - startedAt.current;
+    // Hold the intro at its first frame while the page loader still covers it.
+    if (startedAt.current === null && !pageLoaderShowing()) startedAt.current = now;
+    const t = reducedMotion ? 999 : startedAt.current === null ? 0 : now - startedAt.current;
 
     const sinceImpact = t - IMPACT;
     const pulse = sinceImpact >= 0 ? Math.exp(-sinceImpact * 5) : 0;
@@ -722,6 +723,14 @@ function mulberry32(seed: number) {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+/** True while the full-screen Cubie loader (components/layout/PageLoader) is up. */
+function pageLoaderShowing() {
+  const cl = document.documentElement.classList;
+  return (
+    !!document.getElementById("cubie-loader") && !cl.contains("loader-out") && !cl.contains("loader-done")
+  );
 }
 
 /** Seconds on the browser's clock — keeps running while the canvas is paused. */

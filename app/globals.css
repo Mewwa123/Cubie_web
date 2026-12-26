@@ -472,3 +472,105 @@ canvas {
     opacity: 1;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Page loader (components/layout/PageLoader.tsx). Plain CSS so it works
+   before any JavaScript: the logo breathes over a soft glow while an arc
+   spins around it, then the whole overlay fades and the logo lifts away.
+   --------------------------------------------------------------------------- */
+#cubie-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.25rem;
+  background: radial-gradient(60% 45% at 50% 45%, #0c1a36 0%, var(--color-void) 70%);
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
+html.loader-out #cubie-loader {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+html.loader-done #cubie-loader {
+  display: none;
+}
+/* No scrolling under the loader. The scrollbar's space stays reserved, so the
+   page doesn't get wider and then snap back (shifting the logo) when it ends. */
+html:not(.loader-out):not(.loader-done) {
+  scrollbar-gutter: stable;
+}
+html:not(.loader-out):not(.loader-done) body {
+  overflow: hidden;
+}
+
+.cubie-loader-mark {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  animation: cubie-loader-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.cubie-loader-mark img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: cubie-loader-breathe 1.8s ease-in-out 0.7s infinite;
+}
+html.loader-out .cubie-loader-mark {
+  transform: scale(1.18);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+}
+.cubie-loader-glow {
+  position: absolute;
+  inset: -45%;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(95, 156, 255, 0.35), transparent);
+  animation: cubie-loader-glow 1.8s ease-in-out 0.7s infinite;
+}
+/* A spinning arc around the logo, over a faint full ring. */
+.cubie-loader-ring,
+.cubie-loader-ring::before {
+  position: absolute;
+  inset: -19px;
+  border-radius: 9999px;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+}
+.cubie-loader-ring {
+  background: conic-gradient(from 0deg, transparent 0turn 0.55turn, rgba(95, 156, 255, 0.6) 0.8turn, var(--color-sky) 1turn);
+  animation: cubie-loader-spin 1s linear infinite;
+}
+.cubie-loader-ring::before {
+  content: "";
+  inset: 0;
+  background: rgba(95, 156, 255, 0.14);
+}
+
+@keyframes cubie-loader-in {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes cubie-loader-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+@keyframes cubie-loader-glow {
+  0%, 100% { opacity: 0.55; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@keyframes cubie-loader-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cubie-loader-mark,
+  .cubie-loader-mark img,
+  .cubie-loader-glow {
+    animation: none;
+  }
+  .cubie-loader-ring { animation-duration: 3s; }
+}

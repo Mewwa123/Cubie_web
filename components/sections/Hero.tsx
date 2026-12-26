@@ -73,6 +73,23 @@ function useWideScreen(): boolean | null {
   );
 }
 
+/**
+ * Has the page loader (components/layout/PageLoader) finished? Its script
+ * marks <html> with "loader-out" / "loader-done". false on the server.
+ */
+function subscribeLoader(onChange: () => void) {
+  const mo = new MutationObserver(onChange);
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => mo.disconnect();
+}
+function loaderFinished() {
+  const cl = document.documentElement.classList;
+  return !document.getElementById("cubie-loader") || cl.contains("loader-out") || cl.contains("loader-done");
+}
+function useLoaderFinished(): boolean {
+  return useSyncExternalStore(subscribeLoader, loaderFinished, () => false);
+}
+
 /** Inline delay for a CSS entrance animation. */
 const after = (seconds: number): CSSProperties => ({ animationDelay: `${seconds}s` });
 
@@ -103,7 +120,19 @@ export function Hero() {
     const id = setTimeout(() => setTimedOut(true), 1500);
     return () => clearTimeout(id);
   }, []);
-  const go = live || timedOut || wide === false || (ready && (!enabled || reducedMotion));
+  // The page loader holds on the home page until the hero is ready (see the
+  // effect below), so nothing starts underneath it.
+  const loaderDone = useLoaderFinished();
+  const go = loaderDone && (live || timedOut || wide === false || (ready && (!enabled || reducedMotion)));
+
+  // Tell the page loader the hero is ready: the 3D logo has drawn, or there is
+  // no 3D logo to wait for (phones, 3D switched off or unsupported).
+  const heroReady = live || wide === false || (ready && !enabled);
+  useEffect(() => {
+    if (!heroReady) return;
+    (window as Window & { __cubieHeroReady?: boolean }).__cubieHeroReady = true;
+    window.dispatchEvent(new Event("cubie-hero-ready"));
+  }, [heroReady]);
   // Paused CSS animations don't advance — delays included — so each element
   // starts its own staggered entrance from the moment this class comes off.
   const hold = go ? "" : "[animation-play-state:paused]";
@@ -116,6 +145,8 @@ export function Hero() {
       <noscript>
         <style>{".hero-text *{animation-play-state:running!important}"}</style>
       </noscript>
+      {/* Asks the page loader to wait for "cubie-hero-ready", not just the page load. */}
+      <span data-loader-hold hidden />
       {/* ---- Backdrop: in the server HTML, so it paints with the text ---- */}
       <div
         aria-hidden

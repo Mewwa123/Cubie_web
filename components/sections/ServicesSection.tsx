@@ -5,6 +5,7 @@ import { IntentLink } from "@/components/ui/IntentLink";
 import { ArrowRight } from "@/components/ui/Button";
 import { ServiceIcon, type ServiceIconName } from "@/components/ui/ServiceIcon";
 import { whatsappHref } from "@/lib/shop";
+import { blurProps } from "@/lib/photo-blur";
 
 /**
  * Everything Cubie prints, at a glance. Figures are one service of several:
@@ -75,6 +76,7 @@ export function ServicesSection() {
           >
             <Image
               src="/photos/winged-swordsman-1.webp"
+              {...blurProps("/photos/winged-swordsman-1.webp")}
               alt="A hand-painted Asta figure printed by Cubie"
               fill
               sizes="(min-width: 1024px) 33vw, (min-width: 768px) 90vw, 100vw"

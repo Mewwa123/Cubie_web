@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { blurProps } from "@/lib/photo-blur";
 
 /**
  * A photo slot.
@@ -45,6 +46,7 @@ export function PhotoTile({
       {src ? (
         <Image
           src={src}
+          {...blurProps(src)}
           alt={alt}
           fill
           preload={preload}

@@ -19,7 +19,7 @@ import type { MaterialId } from "./materials";
  * product page) — keep it if you add more.
  */
 
-export type ProductCategory = "anime" | "gaming";
+export type ProductCategory = "anime" | "gaming" | "fantasy" | "accessory";
 
 /**
  * Whether the shop can hand this over today.
@@ -86,6 +86,8 @@ export interface Product {
 export const CATEGORY_LABELS: Record<ProductCategory, string> = {
   anime: "Anime figures",
   gaming: "Game figures",
+  fantasy: "Fantasy figures",
+  accessory: "Accessories",
 };
 
 export const FINISHES: Record<Finish, { name: string; blurb: string }> = {
@@ -235,6 +237,71 @@ export const PRODUCTS: Product[] = [
     category: "gaming",
     availability: "made-to-order",
     photos: { "hand-painted": ["/photos/robot-turret-1.webp"] },
+  },
+  {
+    id: "akaza",
+    name: "Akaza",
+    series: "Demon Slayer",
+    tagline: "Fighting stance, wrapped in a blue swirl",
+    description:
+      "A fighter in a red vest and white trousers, fists raised in his fighting stance, with blue markings painted across his body. A swirling blue wave rises around him from the base. Hand-painted.",
+    category: "anime",
+    availability: "made-to-order",
+    photos: {
+      "hand-painted": [
+        "/photos/akaza-1.webp",
+        "/photos/akaza-2.webp",
+        "/photos/akaza-3.webp",
+        "/photos/akaza-4.webp",
+      ],
+    },
+  },
+  {
+    id: "caraxes",
+    name: "Caraxes",
+    series: "House of the Dragon",
+    tagline: "Wings raised, roaring on a rock",
+    description:
+      "A long-necked red dragon rearing up on a rocky base, wings spread wide and tail curled down the stone. Hand-painted in deep reds and black, with a dragon crest on the base.",
+    category: "fantasy",
+    availability: "made-to-order",
+    photos: {
+      "hand-painted": [
+        "/photos/red-dragon-1.webp",
+        "/photos/red-dragon-2.webp",
+        "/photos/red-dragon-3.webp",
+        "/photos/red-dragon-4.webp",
+      ],
+    },
+  },
+  {
+    id: "doctor-doom",
+    name: "Doctor Doom",
+    series: "Marvel",
+    tagline: "Skull raised high over a broken helmet",
+    description:
+      "Doom in his hooded, torn and wind-swept green cloak, holding a skull and spine aloft over a broken golden helmet on a rocky battlefield base. Hand-painted in metallic silver, deep green and gold, with red weathering.",
+    category: "fantasy",
+    availability: "made-to-order",
+    photos: {
+      "hand-painted": [
+        "/photos/doctor-doom-1.webp",
+        "/photos/doctor-doom-2.webp",
+        "/photos/doctor-doom-3.webp",
+      ],
+    },
+  },
+  {
+    id: "oni-mask-controller-stand",
+    name: "Oni Mask Controller Stand",
+    tagline: "A demon mask that holds your controller",
+    description:
+      "A red oni mask with white tusks and fangs, biting down on a katana, that doubles as a stand for a game controller. Hand-painted, with a gold guard on the sword.",
+    category: "accessory",
+    availability: "made-to-order",
+    photos: {
+      "hand-painted": ["/photos/oni-mask-stand-2.webp", "/photos/oni-mask-stand-1.webp"],
+    },
   },
 ];
 

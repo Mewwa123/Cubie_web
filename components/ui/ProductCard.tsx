@@ -10,6 +10,7 @@ import {
   type Finish,
   type Product,
 } from "@/lib/products";
+import { blurProps } from "@/lib/photo-blur";
 
 /**
  * A catalogue card: the product photo, name and price.
@@ -40,6 +41,7 @@ export function ProductCard({
         {image ? (
           <Image
             src={image}
+            {...blurProps(image)}
             alt={product.name}
             fill
             sizes={sizes}

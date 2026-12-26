@@ -21,6 +21,7 @@ import {
   type Product,
 } from "@/lib/products";
 import { enquiryLinks } from "@/lib/shop";
+import { blurProps } from "@/lib/photo-blur";
 
 /**
  * Product page: photos first, then the finish choice and the enquiry.
@@ -31,6 +32,10 @@ import { enquiryLinks } from "@/lib/shop";
  *
  * If the product has a 3D model, a "View in 3D" tab adds the live viewer.
  */
+/** Round previous/next buttons over the product photo. */
+const ARROW =
+  "absolute top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-void/55 text-bone backdrop-blur-sm transition hover:bg-void/80 active:scale-95 focus-visible:outline-2 focus-visible:outline-accent";
+
 export function ProductDetail({ product }: { product: Product }) {
   const [finish, setFinish] = useState<Finish>(photographedFinishes(product)[0] ?? "printed");
   const [material, setMaterial] = useState<MaterialId | undefined>(product.model?.defaultMaterial);
@@ -53,6 +58,8 @@ export function ProductDetail({ product }: { product: Product }) {
     if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
     setPhotoIndex(i);
   };
+  // Arrows loop: past the last photo comes the first again, and back.
+  const stepPhoto = (dir: 1 | -1) => goToPhoto((photoIndex + dir + photos.length) % photos.length);
   const handPainted = finish === "hand-painted";
   const soldOut = product.availability === "sold-out";
   const related = getRelated(product.id, 4);
@@ -134,6 +141,7 @@ export function ProductDetail({ product }: { product: Product }) {
                     <div key={src} className="relative h-full w-full shrink-0 snap-center snap-always">
                       <Image
                         src={src}
+                        {...blurProps(src)}
                         alt={`${product.name} — ${FINISHES[shownAs].name.toLowerCase()}, photo ${i + 1} of ${photos.length}`}
                         fill
                         preload={i === 0}
@@ -179,6 +187,31 @@ export function ProductDetail({ product }: { product: Product }) {
                       </button>
                     ))}
                   </div>
+                </>
+              )}
+
+              {view === "photos" && photos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => stepPhoto(-1)}
+                    aria-label="Previous photo"
+                    className={`${ARROW} left-3`}
+                  >
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M15 5l-7 7 7 7" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => stepPhoto(1)}
+                    aria-label="Next photo"
+                    className={`${ARROW} right-3`}
+                  >
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
                 </>
               )}
             </div>

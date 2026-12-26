@@ -13,6 +13,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ContactBand } from "@/components/sections/ContactBand";
 import { PRODUCTS, cardImage, photographedFinishes } from "@/lib/products";
 import { enquiryLinks, whatsappHref } from "@/lib/shop";
+import { blurProps } from "@/lib/photo-blur";
 
 export const metadata: Metadata = pageMetadata({
   title: "About us: 3D printing in Sri Lanka",
@@ -216,6 +217,7 @@ export default function AboutPage() {
                     {image && (
                       <Image
                         src={image}
+                        {...blurProps(image)}
                         alt={product.name}
                         fill
                         sizes="(min-width: 1024px) 16vw, (min-width: 640px) 30vw, 62vw"
@@ -252,6 +254,7 @@ export default function AboutPage() {
               >
                 <Image
                   src={finish.photo}
+                  {...blurProps(finish.photo)}
                   alt={finish.alt}
                   fill
                   sizes="(min-width: 640px) 45vw, 50vw"

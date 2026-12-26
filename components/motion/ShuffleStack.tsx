@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { m, useInView, useReducedMotion } from "framer-motion";
+import { blurProps } from "@/lib/photo-blur";
 
 /**
  * A fanned stack of photos that shuffles on a timer: the right-hand card
@@ -89,6 +90,7 @@ export function ShuffleStack({ photos, interval = 3200 }: { photos: Photo[]; int
           >
             <Image
               src={photo.src}
+              {...blurProps(photo.src)}
               alt={photo.alt}
               fill
               preload={i === 0}
