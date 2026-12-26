@@ -61,7 +61,8 @@ export function FinishPicker({
   className?: string;
 }) {
   return (
-    <div className={`grid gap-3 sm:grid-cols-2 ${className}`} role="radiogroup" aria-label="Finish">
+    // Stacked in the narrow tablet column; side by side where there is room.
+    <div className={`grid gap-3 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2 ${className}`} role="radiogroup" aria-label="Finish">
       {(Object.keys(FINISHES) as Finish[]).map((id) => {
         const active = id === value;
         return (

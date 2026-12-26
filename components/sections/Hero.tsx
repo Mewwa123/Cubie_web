@@ -1,6 +1,13 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useState, type CSSProperties } from "react";
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+} from "react";
 import { preload } from "react-dom";
 import { Container } from "@/components/layout/Container";
 import { ButtonLink, ArrowRight } from "@/components/ui/Button";
@@ -44,7 +51,27 @@ const HEADLINE: Array<{ word: string; brand?: boolean }> = [
   { word: "time." },
 ];
 
-const FACTS = ["3D printed to order", "Hand-painted finishes", "Quick replies on WhatsApp"];
+const FACTS = ["Figures & collectibles", "Custom parts & projects", "Hand-painting"];
+
+/**
+ * Is the screen tablet-width or wider? null on the server and during
+ * hydration (unknown), then the real answer. Phones (< 768px) get no 3D logo:
+ * stacked above the text on a small screen it collides with the headline, so
+ * they get an animated CSS background instead, and skip loading the 3D code.
+ */
+const WIDE_QUERY = "(min-width: 768px)";
+function subscribeWide(onChange: () => void) {
+  const mql = window.matchMedia(WIDE_QUERY);
+  mql.addEventListener("change", onChange);
+  return () => mql.removeEventListener("change", onChange);
+}
+function useWideScreen(): boolean | null {
+  return useSyncExternalStore(
+    subscribeWide,
+    () => window.matchMedia(WIDE_QUERY).matches,
+    () => null,
+  );
+}
 
 /** Inline delay for a CSS entrance animation. */
 const after = (seconds: number): CSSProperties => ({ animationDelay: `${seconds}s` });
@@ -54,6 +81,7 @@ const FADE_UP = "motion-safe:animate-[fade-up_0.6s_cubic-bezier(0.16,1,0.3,1)_bo
 
 export function Hero() {
   const { enabled, ready, reducedMotion } = useQuality();
+  const wide = useWideScreen();
 
   // Start fetching the texture from the HTML <head>, not after the 3D chunk.
   // crossOrigin must match three.js's TextureLoader ("anonymous"), or the browser
@@ -63,7 +91,8 @@ export function Hero() {
   const [live, setLive] = useState(false);
   const onDrawnChange = useCallback((drawn: boolean) => setLive(drawn), []);
   // Where 3D can't run, the scene shows a static poster instead — let it show.
-  const showScene = live || (ready && !enabled);
+  // Phones never show it: they keep the CSS backdrop.
+  const showScene = wide === true && (live || (ready && !enabled));
 
   // Text and intro start *together*: the text's CSS entrance is held, frozen
   // on its first frame, until the intro has drawn — then both are released on
@@ -74,13 +103,15 @@ export function Hero() {
     const id = setTimeout(() => setTimedOut(true), 1500);
     return () => clearTimeout(id);
   }, []);
-  const go = live || timedOut || (ready && (!enabled || reducedMotion));
+  const go = live || timedOut || wide === false || (ready && (!enabled || reducedMotion));
   // Paused CSS animations don't advance — delays included — so each element
   // starts its own staggered entrance from the moment this class comes off.
   const hold = go ? "" : "[animation-play-state:paused]";
 
   return (
-    <section className="relative isolate flex min-h-svh flex-col overflow-hidden">
+    // Portrait tablets: no full-screen height, so the text sits right under the
+    // logo instead of being pushed to the bottom of a tall screen.
+    <section className="relative isolate flex min-h-svh flex-col overflow-hidden md:min-h-0 lg:min-h-svh">
       {/* Without JavaScript nothing would release the held text — so don't hold it. */}
       <noscript>
         <style>{".hero-text *{animation-play-state:running!important}"}</style>
@@ -94,8 +125,14 @@ export function Hero() {
       >
         <div className="hero-dust absolute inset-0" />
         <div className="hero-dust hero-dust--far absolute inset-0" />
-        {/* A soft pool of brand blue where the logo will form */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_45%_35%_at_50%_24%,rgba(95,156,255,0.16),transparent_70%)] lg:bg-[radial-gradient(ellipse_32%_42%_at_71%_48%,rgba(95,156,255,0.16),transparent_70%)]" />
+        {/* Phones: slow drifting brand light, in place of the logo */}
+        <div className="hero-aurora md:hidden">
+          <span className="hero-aurora__glow hero-aurora__glow--1" />
+          <span className="hero-aurora__glow hero-aurora__glow--2" />
+          <span className="hero-aurora__glow hero-aurora__glow--3" />
+        </div>
+        {/* Tablets and up: a soft pool of brand blue where the logo will form */}
+        <div className="absolute inset-0 max-md:hidden bg-[radial-gradient(ellipse_45%_35%_at_50%_24%,rgba(95,156,255,0.16),transparent_70%)] lg:bg-[radial-gradient(ellipse_32%_42%_at_71%_48%,rgba(95,156,255,0.16),transparent_70%)]" />
       </div>
 
       {/* ---- The intro, cross-fading in once it has really drawn ---- */}
@@ -104,7 +141,10 @@ export function Hero() {
           showScene ? "opacity-100" : "opacity-0"
         }`}
       >
-        <HeroScene className="absolute inset-0" onDrawnChange={onDrawnChange} />
+        {/* Sinks back slowly as you scroll away (CSS scroll timeline). */}
+        <div className="hero-sink absolute inset-0">
+          {wide && <HeroScene className="absolute inset-0" onDrawnChange={onDrawnChange} />}
+        </div>
       </div>
 
       {/* ---- Readability: keep the text on solid ground ---- */}
@@ -118,7 +158,7 @@ export function Hero() {
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 lg:hidden"
+        className="pointer-events-none absolute inset-0 -z-10 hidden md:block lg:hidden"
         style={{
           background:
             "linear-gradient(180deg, rgba(5,11,26,0) 34%, rgba(5,11,26,0.85) 46%, #050b1a 58%)",
@@ -131,8 +171,10 @@ export function Hero() {
 
       {/* ---- Text. pointer-events-none so the logo behind stays hoverable;
               the buttons opt back in. ---- */}
-      <Container className="pointer-events-none flex flex-1 flex-col justify-end pt-[44svh] pb-14 lg:justify-center lg:pt-16 lg:pb-16">
-        <div className="hero-text max-w-xl">
+      {/* hero-exit: drifts up and fades as you scroll away (CSS scroll timeline). */}
+      <Container className="hero-exit pointer-events-none flex flex-1 flex-col justify-center pt-24 pb-16 md:justify-start md:pt-[40svh] md:pb-12 lg:justify-center lg:pt-16 lg:pb-16">
+        {/* Centred under the logo on tablets; beside it, left-aligned, on laptops. */}
+        <div className="hero-text max-w-xl md:mx-auto md:text-center lg:mx-0 lg:text-left">
           <h1 className="font-display text-[clamp(2.6rem,7vw,5rem)] leading-[1.02] font-semibold tracking-[-0.035em]">
             {HEADLINE.map(({ word, brand }, i) => (
               // Each word rises out of its own clipping box. The space sits
@@ -153,15 +195,15 @@ export function Hero() {
           </h1>
 
           <p
-            className={`mt-6 max-w-md text-lg leading-relaxed text-bone-dim text-pretty ${FADE_UP} ${hold}`}
+            className={`mt-6 max-w-md text-lg md:mx-auto lg:mx-0 leading-relaxed text-bone-dim text-pretty ${FADE_UP} ${hold}`}
             style={after(0.35)}
           >
-            3D printed figures and collectibles — as clean prints, or painted by hand. Pick a
-            piece, then message us on WhatsApp to order.
+            3D printed figures, collectibles and custom parts, from vehicle pieces to university
+            projects. Pick a piece from the shop, or message us on WhatsApp with what you need.
           </p>
 
           <div
-            className={`pointer-events-auto mt-9 flex flex-col flex-wrap gap-3 sm:flex-row ${FADE_UP} ${hold}`}
+            className={`pointer-events-auto mt-9 flex flex-col flex-wrap gap-3 sm:flex-row md:justify-center lg:justify-start ${FADE_UP} ${hold}`}
             style={after(0.45)}
           >
             <ButtonLink href="/shop" size="lg">
@@ -174,7 +216,7 @@ export function Hero() {
           </div>
 
           <ul
-            className={`mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-bone-faint ${FADE_UP} ${hold}`}
+            className={`mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-bone-faint sm:mt-10 md:justify-center lg:justify-start ${FADE_UP} ${hold}`}
             style={after(0.6)}
           >
             {FACTS.map((fact) => (

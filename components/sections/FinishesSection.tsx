@@ -71,17 +71,17 @@ export function FinishesSection() {
   const painted = shown === "hand-painted";
 
   return (
-    <section id="finishes" className="scroll-mt-20 bg-charcoal py-20 lg:py-24">
+    <section id="finishes" className="scroll-mt-20 bg-charcoal py-16 sm:py-20 lg:py-24">
       <Container>
-        <div ref={ref} className="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
+        <div ref={ref} data-reveal className="grid items-center gap-10 md:grid-cols-2 md:gap-10 lg:gap-16">
           {/* ----------------------------- Copy ----------------------------- */}
-          <div className="order-2 lg:order-1">
-            <Eyebrow>What we make</Eyebrow>
+          <div className="order-2 md:order-1">
+            <Eyebrow>Figure finishes</Eyebrow>
             <h2 className="font-display mt-3 text-3xl leading-[1.05] font-semibold tracking-[-0.02em] text-balance sm:text-4xl lg:text-[2.75rem]">
               Printed. Or painted by hand.
             </h2>
             <p className="mt-4 max-w-md text-bone-dim text-pretty">
-              Every piece comes either way. Here&apos;s the same figure, before and after the brush.
+              Every figure comes either way. Here&apos;s the same one, before and after the brush.
             </p>
 
             <div className="mt-8 space-y-3" role="radiogroup" aria-label="Show finish">
@@ -140,7 +140,7 @@ export function FinishesSection() {
           {/* ---------------------------- Frame ---------------------------- */}
           <div
             // Capped by height on big screens so the photo always fits the viewport.
-            className="relative order-1 mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl bg-graphite lg:order-2 lg:mr-0 lg:w-[min(100%,calc(78svh*0.8))] lg:max-w-none"
+            className="relative order-1 mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl bg-graphite md:order-2 md:mr-0 lg:w-[min(100%,calc(78svh*0.8))] lg:max-w-none"
           >
             {/* Under: the plain print */}
             <Image

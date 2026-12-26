@@ -3,15 +3,25 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ProductGrid } from "@/components/ui/ProductGrid";
-import { CATEGORY_LABELS, PRODUCTS, lowestPrice, photographedFinishes, type ProductCategory } from "@/lib/products";
+import {
+  OTHER_SERIES,
+  PRODUCTS,
+  lowestPrice,
+  photographedFinishes,
+  seriesList,
+  seriesSlug,
+} from "@/lib/products";
 
 /**
- * Catalogue filtering. Reads an optional `?category=` from the URL (the footer
- * links straight into a category), then keeps the choice in local state so
- * filtering is instant and doesn't trigger a navigation.
+ * Catalogue filtering, by series. Reads an optional `?series=` from the URL
+ * (the footer links straight into a series), then keeps the choice in local
+ * state so filtering is instant and doesn't trigger a navigation.
  */
 
-type Filter = "all" | ProductCategory;
+const SERIES = seriesList();
+
+/** "all", or a series name from SERIES. */
+type Filter = string;
 type Sort = "featured" | "hand-painted" | "price-asc" | "price-desc" | "in-stock";
 
 // Price sorts only appear once at least one product has a price.
@@ -35,15 +45,18 @@ const STOCK_ORDER = { "in-stock": 0, "made-to-order": 1, "sold-out": 2 } as cons
 
 export function ShopBrowser() {
   const searchParams = useSearchParams();
-  const fromUrl = searchParams.get("category");
+  const fromUrl = searchParams.get("series");
 
   const [filter, setFilter] = useState<Filter>(
-    fromUrl && fromUrl in CATEGORY_LABELS ? (fromUrl as ProductCategory) : "all",
+    SERIES.find((name) => seriesSlug(name) === fromUrl) ?? "all",
   );
   const [sort, setSort] = useState<Sort>("featured");
 
   const products = useMemo(() => {
-    const list = filter === "all" ? [...PRODUCTS] : PRODUCTS.filter((p) => p.category === filter);
+    const list =
+      filter === "all"
+        ? [...PRODUCTS]
+        : PRODUCTS.filter((p) => (p.series ?? OTHER_SERIES) === filter);
 
     switch (sort) {
       case "price-asc":
@@ -67,57 +80,68 @@ export function ShopBrowser() {
     }
   }, [filter, sort]);
 
-  const categories: Filter[] = ["all", ...(Object.keys(CATEGORY_LABELS) as ProductCategory[])];
+  const filters: Filter[] = ["all", ...SERIES];
 
   return (
     <>
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        {/* Bleeds to the screen edge on phones so the chips can scroll freely */}
-        <div
-          className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:px-0"
-          role="tablist"
-          aria-label="Category"
-        >
-          {categories.map((category) => {
-            const active = filter === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setFilter(category)}
-                className={`h-10 shrink-0 rounded-full px-4 text-sm font-medium transition-colors duration-200 ${
-                  active
-                    ? "bg-bone text-void"
-                    : "bg-white/[0.06] text-bone-dim hover:bg-white/[0.1] hover:text-bone"
-                }`}
-              >
-                {category === "all" ? "All" : CATEGORY_LABELS[category]}
-              </button>
-            );
-          })}
-        </div>
-
-        <label className="flex items-center gap-3 text-sm text-bone-faint">
-          <span className="sr-only sm:not-sr-only">Sort</span>
-          <select
-            value={sort}
-            onChange={(e) => setSort(e.target.value as Sort)}
-            className="h-10 rounded-full bg-white/[0.06] px-4 text-sm text-bone focus:outline-none"
-          >
-            {SORTS.map((option) => (
-              <option key={option.id} value={option.id} className="bg-charcoal">
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </label>
+      {/* Bleeds to the screen edge on phones so the chips can scroll freely */}
+      <div
+        className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:px-0"
+        role="tablist"
+        aria-label="Series"
+      >
+        {filters.map((option) => {
+          const active = filter === option;
+          return (
+            <button
+              key={option}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setFilter(option)}
+              className={`h-10 shrink-0 rounded-full px-4 text-sm font-medium transition-colors duration-200 ${
+                active
+                  ? "bg-bone text-void"
+                  : "bg-white/[0.06] text-bone-dim hover:bg-white/[0.1] hover:text-bone"
+              }`}
+            >
+              {option === "all" ? "All" : option}
+            </button>
+          );
+        })}
       </div>
 
-      <p className="mt-6 text-sm text-bone-faint" aria-live="polite">
-        {products.length} {products.length === 1 ? "piece" : "pieces"}
-      </p>
+      {/* Count on the left, sort on the right — one row at every size, with the
+          "Sort by" label always shown so the menu explains itself. */}
+      <div className="mt-5 flex items-center justify-between gap-4">
+        <p className="text-sm text-bone-faint" aria-live="polite">
+          {products.length} {products.length === 1 ? "piece" : "pieces"}
+        </p>
+
+        <label className="flex items-center gap-2.5 text-sm text-bone-faint">
+          Sort by
+          <span className="relative">
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value as Sort)}
+              className="h-10 cursor-pointer appearance-none rounded-full bg-white/[0.06] pr-9 pl-4 text-sm text-bone transition-colors hover:bg-white/[0.1] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              {SORTS.map((option) => (
+                <option key={option.id} value={option.id} className="bg-charcoal">
+                  {option.label}
+                </option>
+              ))}
+            </select>
+            <svg
+              aria-hidden
+              viewBox="0 0 16 16"
+              className="pointer-events-none absolute top-1/2 right-3.5 h-3.5 w-3.5 -translate-y-1/2 text-bone-dim"
+            >
+              <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+        </label>
+      </div>
 
       <ProductGrid products={products} className="mt-6" />
     </>

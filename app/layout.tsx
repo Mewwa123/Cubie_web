@@ -35,12 +35,12 @@ export const metadata: Metadata = {
     template: "%s · Cubie",
   },
   description:
-    "3D printed figures and collectibles, as clean prints or hand-painted. Browse the shop, then message us on WhatsApp to order.",
-  keywords: ["3D printing", "3D printed figures", "hand-painted figures", "painted collectibles", "3D printed gifts"],
+    "3D printed figures, collectibles and custom parts, from vehicle parts to university project pieces. Figures as clean prints or hand-painted. Message us on WhatsApp to order.",
+  keywords: ["3D printing", "custom 3D printing", "3D printed figures", "3D printed vehicle parts", "university project 3D printing", "hand-painted figures", "3D printed gifts"],
   openGraph: {
     title: "Cubie — 3D printed objects, one layer at a time",
     description:
-      "3D printed figures and collectibles, as clean prints or hand-painted.",
+      "3D printed figures, collectibles and custom parts, made to order.",
     type: "website",
   },
 };
@@ -50,6 +50,8 @@ export const viewport: Viewport = {
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
+  // Lets the sticky phone bars pad themselves clear of the iPhone home indicator.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

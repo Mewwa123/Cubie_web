@@ -34,7 +34,7 @@ export default function ShopPage() {
 
       <ContactBand
         title="Can't see what you're after?"
-        body="Looking for something specific, a custom piece or a hand-painted version? Just ask — we're happy to help."
+        body="Looking for a figure that isn't here, a custom part or a hand-painted version? Just ask, we're happy to help."
       />
     </>
   );

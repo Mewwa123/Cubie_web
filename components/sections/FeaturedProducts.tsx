@@ -7,13 +7,13 @@ import { getFeatured } from "@/lib/products";
 /** A slice of the catalogue, straight after the hero. */
 export function FeaturedProducts() {
   return (
-    <section className="py-20 lg:py-28">
+    <section id="popular" className="scroll-mt-20 py-16 sm:py-20 lg:py-28">
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
-            eyebrow="From the shelf"
-            title="Popular right now"
-            intro="Every piece can be ordered as a clean 3D print or hand-painted."
+            eyebrow="From the shop"
+            title="Popular figures"
+            intro="Ready-to-order figures, each one as a clean 3D print or hand-painted."
           />
           <ButtonLink href="/shop" variant="ghost" className="shrink-0 self-start sm:self-auto">
             See everything
@@ -21,7 +21,7 @@ export function FeaturedProducts() {
           </ButtonLink>
         </div>
 
-        <ProductGrid products={getFeatured()} className="mt-10 lg:mt-14" />
+        <ProductGrid products={getFeatured()} tabletColumns={4} className="mt-10 lg:mt-14" />
       </Container>
     </section>
   );

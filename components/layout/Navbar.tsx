@@ -90,7 +90,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
-              className="-mr-2 inline-flex h-10 w-10 items-center justify-center text-bone sm:hidden"
+              className="-mr-2 inline-flex h-11 w-11 items-center justify-center text-bone active:scale-95 sm:hidden"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -145,19 +145,15 @@ export function Navbar() {
   );
 }
 
+/** Menu icon: three equal, bold lines that turn into an X when the menu opens. */
 function Hamburger({ open }: { open: boolean }) {
+  const bar =
+    "absolute left-0 block h-[2.5px] w-full rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]";
   return (
-    <span className="relative block h-3 w-5" aria-hidden>
-      <span
-        className={`absolute left-0 block h-[1.5px] w-full rounded bg-current transition-all duration-300 ${
-          open ? "top-[5px] rotate-45" : "top-0"
-        }`}
-      />
-      <span
-        className={`absolute left-0 block h-[1.5px] w-full rounded bg-current transition-all duration-300 ${
-          open ? "top-[5px] -rotate-45" : "top-[10px]"
-        }`}
-      />
+    <span className="relative block h-[17px] w-[22px]" aria-hidden>
+      <span className={`${bar} ${open ? "top-[7px] rotate-45" : "top-0"}`} />
+      <span className={`${bar} top-[7px] ${open ? "scale-x-0 opacity-0" : ""}`} />
+      <span className={`${bar} ${open ? "top-[7px] -rotate-45" : "top-[14px]"}`} />
     </span>
   );
 }

@@ -7,15 +7,18 @@ import { EnquiryActions } from "@/components/ui/EnquiryActions";
  */
 export function ContactBand({
   title = "Seen something you like?",
-  body = "Ask about a piece, a hand-painted finish, a custom idea or a batch for an event. Message us and we'll reply quickly.",
+  body = "Ask about a figure, a vehicle part, a university project or a hand-painted finish. Message us and we'll reply quickly.",
 }: {
   title?: string;
   body?: string;
 }) {
   return (
-    <section className="py-20 lg:py-28">
+    <section id="contact" className="scroll-mt-20 py-16 sm:py-20 lg:py-28">
       <Container>
-        <div className="relative overflow-hidden rounded-3xl bg-graphite px-6 py-16 text-center sm:px-12 lg:py-20">
+        <div
+          data-reveal
+          className="relative overflow-hidden rounded-3xl bg-graphite px-6 py-16 text-center sm:px-12 lg:py-20"
+        >
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(37,211,102,0.12),transparent_60%)]"

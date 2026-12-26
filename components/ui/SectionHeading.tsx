@@ -23,7 +23,7 @@ export function SectionHeading({
   const alignment = align === "center" ? "items-center text-center mx-auto" : "items-start";
 
   return (
-    <div className={`flex max-w-2xl flex-col ${alignment} ${className}`}>
+    <div data-reveal className={`flex max-w-2xl flex-col ${alignment} ${className}`}>
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <Heading
         className={`font-display mt-3 leading-[1.05] font-semibold tracking-[-0.02em] text-balance ${

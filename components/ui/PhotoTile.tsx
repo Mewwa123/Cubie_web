@@ -16,6 +16,7 @@ export function PhotoTile({
   sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
   className = "",
   preload = false,
+  zoom = false,
 }: {
   src?: string;
   alt: string;
@@ -25,6 +26,8 @@ export function PhotoTile({
   className?: string;
   /** Next 16's replacement for the deprecated `priority` prop. */
   preload?: boolean;
+  /** Start slightly zoomed in and settle as it scrolls into view. */
+  zoom?: boolean;
 }) {
   const aspectClass = {
     "4/3": "aspect-4/3",
@@ -34,7 +37,11 @@ export function PhotoTile({
   }[aspect];
 
   return (
-    <figure className={`group relative overflow-hidden rounded-2xl bg-graphite ${aspectClass} ${className}`}>
+    <figure
+      className={`group relative overflow-hidden rounded-2xl bg-graphite ${aspectClass} ${
+        zoom ? "scroll-zoom" : ""
+      } ${className}`}
+    >
       {src ? (
         <Image
           src={src}

@@ -86,6 +86,7 @@ export default function LogoHero() {
   const pointsRef = useRef<THREE.Points>(null);
   const glowRef = useRef<THREE.Mesh>(null);
   const shadowRef = useRef<THREE.Mesh>(null);
+  const gridRef = useRef<THREE.Mesh>(null);
 
   const startedAt = useRef<number | null>(null);
   const sway = useRef({ x: 0, y: 0 });
@@ -262,6 +263,12 @@ export default function LogoHero() {
       rig.scale.setScalar(Math.min((viewWidth * 0.62) / SIZE, (VIEW_HEIGHT * 0.3) / SIZE));
       rig.position.set(0, VIEW_HEIGHT * 0.25, 0);
     }
+    // The floor grid and shadow sit under the logo only in the landscape
+    // layout. On portrait screens the logo moves up, and the grid, seen edge-on,
+    // would just be a stray line through the text.
+    const landscape = aspect >= 1;
+    if (gridRef.current) gridRef.current.visible = landscape;
+    if (shadowRef.current) shadowRef.current.visible = landscape;
 
     /* -- Liquid ripple: follows a hovering mouse; drops a ring on touch -- */
     const rp = ripple.current;
@@ -430,6 +437,7 @@ export default function LogoHero() {
       </mesh>
 
       <Grid
+        ref={gridRef}
         position={[0, FLOOR_Y, 0]}
         args={[18, 18]}
         cellSize={0.35}

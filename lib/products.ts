@@ -14,8 +14,9 @@ import type { MaterialId } from "./materials";
  *   model  — a 3D model; when present, the product page adds a live viewer
  *            (see public/models/README.md for adding .glb files)
  *
- * Names are kept descriptive rather than using character or franchise names,
- * which can't be used commercially without a licence.
+ * Figures are fan-made, so each one is named after its character, with the
+ * series alongside. The site carries a "fan-made, unofficial" note (Footer,
+ * product page) — keep it if you add more.
  */
 
 export type ProductCategory = "anime" | "gaming";
@@ -62,6 +63,10 @@ export interface Product {
   tagline: string;
   description: string;
   category: ProductCategory;
+  /** The series the character is from, e.g. "One Piece". Drives the shop filter. */
+  series?: string;
+  /** Approximate height, shown on cards and the product page, e.g. "about 18 cm". */
+  height?: string;
   availability: Availability;
   /**
    * Prices in LKR, per finish — e.g. { printed: 4500, "hand-painted": 9500 }.
@@ -103,8 +108,9 @@ export const AVAILABILITY_LABELS: Record<Availability, string> = {
 
 export const PRODUCTS: Product[] = [
   {
-    id: "winged-demon-swordsman",
-    name: "Winged Demon Swordsman",
+    id: "asta",
+    name: "Asta (Devil Union)",
+    series: "Black Clover",
     tagline: "Torn wings, horns and a giant sword",
     description:
       "A dramatic battle pose with jagged wings, flame-like trails and an oversized sword planted in a rocky base. Packed with fine detail — every wing edge and flame curl prints crisp. Choose it as a clean print, or hand-painted with deep reds and blacks on the wings and a weathered finish on the blade.",
@@ -112,14 +118,20 @@ export const PRODUCTS: Product[] = [
     availability: "made-to-order",
     photos: {
       printed: ["/photos/winged-swordsman-printed.webp"],
-      "hand-painted": ["/photos/winged-swordsman-painted.webp"],
+      "hand-painted": [
+        "/photos/winged-swordsman-1.webp",
+        "/photos/winged-swordsman-3.webp",
+        "/photos/winged-swordsman-4.webp",
+        "/photos/winged-swordsman-2.webp",
+      ],
     },
-    image: "/photos/winged-swordsman-painted.webp",
+    image: "/photos/winged-swordsman-1.webp",
     featured: true,
   },
   {
-    id: "blade-agent",
-    name: "Agent with Floating Blade",
+    id: "jett",
+    name: "Jett",
+    series: "Valorant",
     tagline: "A blade hovering above her hand",
     description:
       "A tactical agent mid-pose, a throwing blade suspended above her open hand and a rifle at her side. Shown here as a printed piece with a dry-brushed metallic finish that picks out every fold. Also available fully hand-painted.",
@@ -129,19 +141,47 @@ export const PRODUCTS: Product[] = [
     featured: true,
   },
   {
-    id: "green-haired-swordsman",
-    name: "Green-Haired Swordsman",
+    id: "roronoa-zoro",
+    name: "Roronoa Zoro",
+    series: "One Piece",
     tagline: "Blade over the shoulder, waves at his feet",
     description:
       "A swordsman resting his blade across his shoulders, long coat flowing over a crashing-wave base. Hand-painted with skin tones, a deep green coat and a purple wave base.",
     category: "anime",
     availability: "made-to-order",
-    photos: { "hand-painted": ["/photos/green-haired-swordsman.webp", "/photos/painted-collection.webp"] },
+    photos: {
+      "hand-painted": [
+        "/photos/green-haired-swordsman-1.webp",
+        "/photos/green-haired-swordsman-2.webp",
+        "/photos/green-haired-swordsman-3.webp",
+        "/photos/green-haired-swordsman-4.webp",
+        "/photos/green-haired-swordsman-5.webp",
+      ],
+    },
     featured: true,
   },
   {
-    id: "red-haired-captain",
-    name: "Red-Haired Captain",
+    id: "killua-zoldyck",
+    name: "Killua Zoldyck",
+    series: "Hunter × Hunter",
+    tagline: "Hands in pockets, a leaning cross behind",
+    description:
+      "A relaxed standing figure with spiky white hair, hands tucked in his pockets, on a rocky graveyard base with a leaning cross and a cracked headstone. Hand-painted, with the hair texture, layered clothing and chunky shoes picked out brush by brush.",
+    category: "anime",
+    availability: "made-to-order",
+    photos: {
+      "hand-painted": [
+        "/photos/white-haired-boy-2.webp",
+        "/photos/white-haired-boy-1.webp",
+        "/photos/white-haired-boy-3.webp",
+        "/photos/white-haired-boy-4.webp",
+      ],
+    },
+  },
+  {
+    id: "shanks",
+    name: "Shanks",
+    series: "One Piece",
     tagline: "Long coat, open shirt, hat in hand",
     description:
       "A captain in a long black coat holding a straw hat, with patterned trousers and boots. Hand-painted, with gold detail picked out on the trousers.",
@@ -151,8 +191,9 @@ export const PRODUCTS: Product[] = [
     featured: true,
   },
   {
-    id: "yellow-jacket-agent",
-    name: "Agent in Yellow Jacket",
+    id: "killjoy",
+    name: "Killjoy",
+    series: "Valorant",
     tagline: "Beanie, goggles and a puffer jacket",
     description:
       "A tall standing figure in a bold puffer jacket, beanie and round goggles, arms crossed. Hand-painted with bright, saturated tones that make it a real shelf centrepiece.",
@@ -161,14 +202,21 @@ export const PRODUCTS: Product[] = [
     photos: { "hand-painted": ["/photos/yellow-jacket-agent.webp", "/photos/painted-collection.webp"] },
   },
   {
-    id: "seated-gunslinger",
-    name: "Seated Gunslinger",
+    id: "gyro-zeppeli",
+    name: "Gyro Zeppeli",
+    series: "JoJo’s Bizarre Adventure",
     tagline: "Hat, cape and a relaxed pose",
     description:
       "A figure perched on a rock in a wide-brimmed hat and flowing cape, gloves and boots picked out by hand. A great piece for a shelf edge.",
     category: "anime",
     availability: "made-to-order",
-    photos: { "hand-painted": ["/photos/seated-gunslinger.webp", "/photos/painted-collection.webp"] },
+    photos: {
+      "hand-painted": [
+        "/photos/seated-gunslinger-1.webp",
+        "/photos/seated-gunslinger-2.webp",
+        "/photos/seated-gunslinger-3.webp",
+      ],
+    },
   },
   {
     id: "robot-turret",
@@ -190,12 +238,36 @@ export function getFeatured(): Product[] {
   return PRODUCTS.filter((p) => p.featured);
 }
 
+/** Same series first, then the same kind of figure, then the rest. */
 export function getRelated(id: string, limit = 3): Product[] {
   const current = getProduct(id);
   if (!current) return PRODUCTS.slice(0, limit);
-  const sameCategory = PRODUCTS.filter((p) => p.id !== id && p.category === current.category);
-  const rest = PRODUCTS.filter((p) => p.id !== id && p.category !== current.category);
-  return [...sameCategory, ...rest].slice(0, limit);
+  const rank = (p: Product) =>
+    current.series && p.series === current.series ? 0 : p.category === current.category ? 1 : 2;
+  return PRODUCTS.filter((p) => p.id !== id)
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i)
+    .map(({ p }) => p)
+    .slice(0, limit);
+}
+
+/** Label for figures without a series, in the shop filter. */
+export const OTHER_SERIES = "Other";
+
+/** Every series in the catalogue, in catalogue order; "Other" last if needed. */
+export function seriesList(): string[] {
+  const named = [...new Set(PRODUCTS.map((p) => p.series).filter((s): s is string => !!s))];
+  return PRODUCTS.some((p) => !p.series) ? [...named, OTHER_SERIES] : named;
+}
+
+/** URL-safe key for a series, for ?series= links: "Hunter × Hunter" → "hunter-x-hunter". */
+export function seriesSlug(series: string): string {
+  return series
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/×/g, "x")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }
 
 /** The finishes a product has photos for, hand-painted first. */

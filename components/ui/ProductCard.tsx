@@ -27,6 +27,8 @@ export function ProductCard({
   const soldOut = product.availability === "sold-out";
   const image = cardImage(product);
   const handPainted = photographedFinishes(product).includes("hand-painted");
+  // Series and size under the name, e.g. "One Piece · about 18 cm".
+  const meta = [product.series, product.height].filter(Boolean).join(" · ");
   // Printed first (usually the cheaper), then hand-painted.
   const pricedFinishes = (["printed", "hand-painted"] as Finish[]).filter(
     (f) => priceFor(product, f) != null,
@@ -51,31 +53,37 @@ export function ProductCard({
           </div>
         )}
 
-        {/* Keeps the pills readable over bright photos */}
-        <div aria-hidden className="absolute inset-x-0 top-0 h-20 bg-linear-to-b from-void/50 to-transparent" />
+        {/* Keep the pills readable over bright photos */}
+        <div aria-hidden className="absolute inset-x-0 top-0 h-16 bg-linear-to-b from-void/45 to-transparent" />
+        {handPainted && (
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-void/55 to-transparent" />
+        )}
 
-        <div className="absolute inset-x-3 top-3 flex flex-wrap items-start justify-between gap-2">
-          {/* Dark backing so the pill reads over bright photos */}
-          <span className="rounded-full bg-void/65 backdrop-blur-sm">
-            <AvailabilityPill availability={product.availability} />
+        {/* One pill per corner, so they never stack over the figure on a narrow card. */}
+        <span className="absolute top-2.5 left-2.5 rounded-full bg-void/65 backdrop-blur-sm sm:top-3 sm:left-3">
+          <AvailabilityPill availability={product.availability} className="max-sm:px-2 max-sm:text-[11px]" />
+        </span>
+        {handPainted && (
+          <span className="absolute bottom-2.5 left-2.5 rounded-full bg-void/60 px-2 py-1 text-[11px] font-medium text-sky backdrop-blur-sm sm:bottom-3 sm:left-3 sm:px-2.5 sm:text-xs">
+            Hand-painted
           </span>
-          {handPainted && (
-            <span className="rounded-full bg-void/60 px-2.5 py-1 text-xs font-medium text-sky backdrop-blur-sm">
-              Hand-painted
-            </span>
-          )}
-        </div>
+        )}
       </div>
 
-      <div className="mt-3.5 px-0.5">
-        <h3 className="font-display truncate font-medium text-bone transition-colors group-hover:text-accent-hot sm:text-lg">
+      <div className="mt-3 px-0.5 sm:mt-3.5">
+        {/* Two lines on narrow phone cards rather than cutting the name off. */}
+        <h3 className="font-display line-clamp-2 text-[15px] leading-snug font-medium text-bone transition-colors group-hover:text-accent-hot sm:truncate sm:text-lg sm:leading-normal">
           {product.name}
         </h3>
-        <p className="mt-0.5 truncate text-sm text-bone-faint">{product.tagline}</p>
+        {meta ? (
+          <p className="mt-0.5 truncate text-[13px] text-bone-faint sm:text-sm">{meta}</p>
+        ) : (
+          <p className="mt-0.5 hidden truncate text-sm text-bone-faint sm:block">{product.tagline}</p>
+        )}
 
         {/* One line per priced finish; falls back to "Price on request". */}
         {pricedFinishes.length > 0 ? (
-          <dl className="mt-2.5 space-y-1">
+          <dl className="mt-2 space-y-1 sm:mt-2.5">
             {pricedFinishes.map((finish) => (
               <div key={finish} className="flex items-baseline justify-between gap-3 text-sm">
                 <dt className="truncate text-bone-faint">
@@ -90,7 +98,7 @@ export function ProductCard({
             ))}
           </dl>
         ) : (
-          <p className="mt-2.5 text-sm text-bone-dim">Price on request</p>
+          <p className="mt-1.5 text-sm text-bone-dim sm:mt-2.5">Price on request</p>
         )}
       </div>
     </IntentLink>

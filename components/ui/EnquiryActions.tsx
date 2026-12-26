@@ -49,13 +49,13 @@ export function EnquiryActions({
           No WhatsApp?{" "}
           {/* No target="_blank": handing a brand-new tab straight to a mail
               client or dialler leaves an empty tab behind. */}
-          <a href={links.mailto} className="text-bone-dim underline decoration-steel underline-offset-4 transition-colors hover:text-bone hover:decoration-bone-dim">
+          <a href={links.mailto} className="inline-block py-1.5 whitespace-nowrap text-bone-dim underline decoration-steel underline-offset-4 transition-colors hover:text-bone hover:decoration-bone-dim">
             Email us
           </a>{" "}
           or call{" "}
           {/* Readable text as well as a link — tel: often does nothing on a
               laptop, and then the number has to be dialled by hand. */}
-          <a href={links.tel} className="text-bone-dim underline decoration-steel underline-offset-4 transition-colors hover:text-bone hover:decoration-bone-dim">
+          <a href={links.tel} className="inline-block py-1.5 whitespace-nowrap text-bone-dim underline decoration-steel underline-offset-4 transition-colors hover:text-bone hover:decoration-bone-dim">
             {SHOP.phoneDisplay}
           </a>
         </p>

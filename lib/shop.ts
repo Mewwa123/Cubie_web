@@ -17,18 +17,16 @@ export const SHOP = {
    *   Sri Lanka  077 123 4567  ->  94771234567
    *   UK         07700 900123  ->  447700900123
    *
-   * TODO: replace with the shop's real number (or set
-   * NEXT_PUBLIC_WHATSAPP_NUMBER in .env.local). Until then the links are
-   * well-formed but open a chat with a number that doesn't exist.
+   * Can be overridden with NEXT_PUBLIC_WHATSAPP_NUMBER in .env.local.
    */
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "940000000000",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "94767991148",
 
   /** For tel: links. */
-  phoneE164: "+94771234567",
+  phoneE164: "+94767991148",
   /** Shown as readable, selectable text — tel: often does nothing on a laptop. */
-  phoneDisplay: "+94 77 123 4567",
+  phoneDisplay: "+94 76 799 1148",
 
-  email: "hello@cubie.print",
+  email: "cubiecreations3d@gmail.com",
   /** Optional. Leave empty to hide it everywhere; fill in to show it in the footer. */
   address: "",
   /** Optional, as above. */
@@ -39,7 +37,7 @@ export const SHOP = {
    * rather than `window.location`, so the generated href is identical on the
    * server and the client and hydration stays quiet.
    */
-  siteUrl: "https://cubie.print",
+  siteUrl: "https://mewwa123.github.io/Cubie_web",
 } as const;
 
 /* -------------------------------------------------------------------------- */
@@ -65,7 +63,7 @@ export function enquiryMessage(ctx: EnquiryContext = {}, flavour: Flavour = "wha
   const { product } = ctx;
 
   if (!product) {
-    return `Hi ${SHOP.name}! I'd like to know more about your 3D prints and hand-painted pieces.`;
+    return `Hi ${SHOP.name}! I'd like to know more about your 3D printing.`;
   }
 
   const url = `${SHOP.siteUrl}/shop/${product.id}`;

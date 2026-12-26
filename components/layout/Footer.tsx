@@ -2,7 +2,7 @@ import { IntentLink as Link } from "@/components/ui/IntentLink";
 import { Container } from "./Container";
 import { Logo } from "./Logo";
 import { WhatsAppButton } from "@/components/ui/EnquiryActions";
-import { CATEGORY_LABELS, type ProductCategory } from "@/lib/products";
+import { OTHER_SERIES, seriesList, seriesSlug } from "@/lib/products";
 import { SHOP, enquiryLinks } from "@/lib/shop";
 
 const SOCIALS = [
@@ -18,33 +18,37 @@ const SOCIALS = [
  */
 export function Footer() {
   const links = enquiryLinks();
-  const categories = Object.entries(CATEGORY_LABELS) as Array<[ProductCategory, string]>;
+  // The first few series as shortcuts into the shop; "Other" isn't worth a link.
+  const series = seriesList()
+    .filter((name) => name !== OTHER_SERIES)
+    .slice(0, 4);
 
   return (
     <footer className="border-t border-white/[0.06] bg-charcoal">
       <Container className="py-16 lg:py-20">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
-          <div>
+        {/* Phones: the two link lists side by side, brand and contact full width. */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.3fr] md:gap-8 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr] lg:gap-12">
+          <div className="col-span-2 sm:col-span-1">
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-bone-faint">
-              3D prints and hand-painted 3D prints, made to order. Things you can hold, one layer at
+              Figures, custom parts and project pieces, 3D printed to order. Things you can hold, one layer at
               a time.
             </p>
           </div>
 
           <nav aria-label="Shop">
             <h3 className="text-sm font-medium text-bone">Shop</h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-3 text-sm sm:mt-4 sm:space-y-1">
               <li>
-                <Link href="/shop" className="text-bone-faint transition-colors hover:text-bone">
+                <Link href="/shop" className="inline-block py-1.5 text-bone-faint transition-colors hover:text-bone">
                   Everything
                 </Link>
               </li>
-              {categories.map(([id, label]) => (
-                <li key={id}>
+              {series.map((label) => (
+                <li key={label}>
                   <Link
-                    href={`/shop?category=${id}`}
-                    className="text-bone-faint transition-colors hover:text-bone"
+                    href={`/shop?series=${seriesSlug(label)}`}
+                    className="inline-block py-1.5 text-bone-faint transition-colors hover:text-bone"
                   >
                     {label}
                   </Link>
@@ -55,14 +59,15 @@ export function Footer() {
 
           <nav aria-label="About">
             <h3 className="text-sm font-medium text-bone">Cubie</h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-3 text-sm sm:mt-4 sm:space-y-1">
               {[
-                { href: "/about", label: "Our workshop" },
+                { href: "/#services", label: "What we print" },
+                { href: "/about", label: "About us" },
                 { href: "/#process", label: "How we print" },
                 { href: "/#finishes", label: "Printed & hand-painted" },
               ].map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-bone-faint transition-colors hover:text-bone">
+                  <Link href={link.href} className="inline-block py-1.5 text-bone-faint transition-colors hover:text-bone">
                     {link.label}
                   </Link>
                 </li>
@@ -70,18 +75,18 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <h3 className="text-sm font-medium text-bone">Get in touch</h3>
             <WhatsAppButton href={links.whatsapp} size="md" className="mt-4">
               Chat on WhatsApp
             </WhatsAppButton>
 
-            <address className="mt-5 space-y-1.5 text-sm not-italic text-bone-faint">
-              <a href={links.mailto} className="block transition-colors hover:text-bone">
+            <address className="mt-4 text-sm not-italic text-bone-faint">
+              <a href={links.mailto} className="block w-fit py-1.5 transition-colors hover:text-bone">
                 {SHOP.email}
               </a>
               {/* Readable as text too: tel: often does nothing on a desktop. */}
-              <a href={links.tel} className="block transition-colors hover:text-bone">
+              <a href={links.tel} className="block w-fit py-1.5 transition-colors hover:text-bone">
                 {SHOP.phoneDisplay}
               </a>
               {/* Optional — shown only once filled in, in lib/shop.ts. */}
@@ -91,16 +96,22 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/[0.06] pt-8 text-sm text-bone-faint sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Cubie Print Co.</p>
-          <ul className="flex gap-6">
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/[0.06] pt-8 text-sm text-bone-faint sm:flex-row sm:items-end sm:justify-between">
+          <div className="space-y-1.5">
+            <p>© {new Date().getFullYear()} Cubie Print Co.</p>
+            <p className="max-w-md text-xs leading-relaxed">
+              Fan-made figures. Unofficial and not affiliated with or endorsed by the original
+              creators or rights holders; characters and series belong to their respective owners.
+            </p>
+          </div>
+          <ul className="flex gap-2 sm:gap-6">
             {SOCIALS.map((social) => (
               <li key={social.label}>
                 <a
                   href={social.href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="transition-colors hover:text-bone"
+                  className="inline-block py-1.5 pr-4 transition-colors hover:text-bone sm:pr-0"
                 >
                   {social.label}
                 </a>

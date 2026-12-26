@@ -19,13 +19,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!product) return { title: "Not found" };
 
   const image = cardImage(product);
+  // e.g. "Roronoa Zoro figure (One Piece)" — how people search for these.
+  const title = product.series ? `${product.name} figure (${product.series})` : product.name;
   return {
-    title: product.name,
+    title,
     description: `${product.tagline} — ${product.description.slice(0, 140)}…`,
     // Shop links get shared on WhatsApp constantly; with an image the chat
     // shows a proper preview card instead of a bare URL.
     openGraph: {
-      title: `${product.name} · Cubie`,
+      title: `${title} · Cubie`,
       description: product.tagline,
       images: image ? [{ url: image, alt: product.name }] : [],
     },

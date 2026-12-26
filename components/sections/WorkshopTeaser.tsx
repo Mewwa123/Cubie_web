@@ -10,36 +10,42 @@ import { PhotoTile } from "@/components/ui/PhotoTile";
 const PROMISES = [
   { title: "Made to order", body: "Printed when you ask for it, not pulled from a warehouse." },
   { title: "Finished by hand", body: "Every piece is checked and cleaned up by a person." },
-  { title: "Painted by hand", body: "Hand-painted pieces are brushed one at a time." },
+  { title: "Made to your brief", body: "Custom parts and projects printed from your file, sketch or measurements." },
 ];
 
 export function WorkshopTeaser() {
   return (
-    <section className="bg-charcoal py-20 lg:py-28">
+    <section id="studio" className="scroll-mt-20 bg-charcoal py-16 sm:py-20 lg:py-28">
       <Container>
+        {/* Tablets: stacked, with the photos as one even row across the width
+            (side by side, they shrank to a small block beside a tall column). */}
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <div className="grid grid-cols-5 gap-3 sm:gap-4">
+          <div data-reveal className="grid grid-cols-5 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
             <PhotoTile
               src="/photos/painted-collection.webp"
               alt="A collection of hand-painted 3D printed figures"
               aspect="3/4"
-              className="col-span-3"
-              sizes="(min-width: 1024px) 30vw, 60vw"
+              className="col-span-3 md:col-span-1 md:aspect-[4/5] lg:col-span-3 lg:aspect-3/4"
+              sizes="(min-width: 1024px) 30vw, (min-width: 768px) 33vw, 60vw"
+              zoom
             />
-            <div className="col-span-2 flex flex-col gap-3 sm:gap-4">
-              <PhotoTile src="/photos/winged-swordsman-painted.webp" alt="A hand-painted winged swordsman figure" aspect="1/1" sizes="(min-width: 1024px) 20vw, 40vw" />
-              <PhotoTile src="/photos/blade-agent-printed.webp" alt="A 3D printed figure of an agent with a floating blade" aspect="1/1" sizes="(min-width: 1024px) 20vw, 40vw" />
+            <div className="col-span-2 flex flex-col gap-3 sm:gap-4 md:contents lg:flex">
+              <PhotoTile src="/photos/winged-swordsman-painted.webp" alt="A hand-painted winged swordsman figure" aspect="1/1" className="md:aspect-[4/5] lg:aspect-square" sizes="(min-width: 1024px) 20vw, (min-width: 768px) 33vw, 40vw" zoom />
+              <PhotoTile src="/photos/blade-agent-printed.webp" alt="A 3D printed figure of an agent with a floating blade" aspect="1/1" className="md:aspect-[4/5] lg:aspect-square" sizes="(min-width: 1024px) 20vw, (min-width: 768px) 33vw, 40vw" zoom />
             </div>
           </div>
 
           <div>
             <SectionHeading
               eyebrow="About Cubie"
-              title="Printed, finished and painted with care"
-              intro="Cubie is a small 3D printing studio. We print pieces to order and can hand-paint them, so what you get feels made, not manufactured."
+              title="Printed and finished with care"
+              intro="Cubie prints figures, collectibles and custom parts to order, so what you get feels made, not manufactured. From vehicle parts to university project accessories, if it can be printed, ask us."
             />
 
-            <ul className="mt-10 space-y-5">
+            <ul
+              data-reveal="stagger"
+              className="mt-10 space-y-5 md:grid md:grid-cols-3 md:gap-6 md:space-y-0 lg:block lg:space-y-5"
+            >
               {PROMISES.map((p) => (
                 <li key={p.title} className="flex gap-4">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
@@ -51,10 +57,12 @@ export function WorkshopTeaser() {
               ))}
             </ul>
 
-            <ButtonLink href="/about" variant="secondary" className="mt-10">
-              More about us
-              <ArrowRight />
-            </ButtonLink>
+            <div data-reveal className="mt-10">
+              <ButtonLink href="/about" variant="secondary">
+                More about us
+                <ArrowRight />
+              </ButtonLink>
+            </div>
           </div>
         </div>
       </Container>

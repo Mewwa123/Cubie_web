@@ -11,23 +11,23 @@ npm run dev      # http://localhost:3000
 
 Requires Node 20.9 or newer (Next.js 16).
 
-## First thing to do: set the WhatsApp number
+## Contact details
 
 Every contact link on the site comes from one file, [`lib/shop.ts`](lib/shop.ts):
 
 ```ts
 export const SHOP = {
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "940000000000", // ← placeholder
-  phoneE164: "+94771234567",
-  phoneDisplay: "+94 77 123 4567",
-  email: "hello@cubie.print",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "94767991148",
+  phoneE164: "+94767991148",
+  phoneDisplay: "+94 76 799 1148",
+  email: "cubiecreations3d@gmail.com",
   address: "", // optional — shown in the footer once filled in
   hours: "",   // optional
-  siteUrl: "https://cubie.print",
+  siteUrl: "https://mewwa123.github.io/Cubie_web",
 };
 ```
 
-**`whatsappNumber` is a placeholder until you change it.** Enter digits only: country code first,
+**`whatsappNumber`** takes digits only: country code first,
 then the local number without its leading zero, with no `+`, spaces or dashes. For example,
 `077 123 4567` in Sri Lanka becomes `94771234567`.
 
@@ -78,7 +78,7 @@ A `wa.me` link always loads, but a desktop visitor who isn't signed in to WhatsA
 QR-code login screen. Someone with no WhatsApp account has no way to continue from there. So the
 WhatsApp button never appears alone where it matters. Directly under it is a short line:
 
-> No WhatsApp? **Email us** or call **+94 77 123 4567**
+> No WhatsApp? **Email us** or call **+94 76 799 1148**
 
 The email link carries the same product, material and finish details.
 [`components/ui/EnquiryActions.tsx`](components/ui/EnquiryActions.tsx) builds this block, and
@@ -92,18 +92,20 @@ picks up the change.
 ## Editing the catalogue
 
 Products live in [`lib/products.ts`](lib/products.ts). Each one has a name, tagline, description,
-category, availability, and **photos per finish**:
+series, category, availability, and **photos per finish**:
 
 ```ts
 {
-  id: "winged-demon-swordsman",
-  name: "Winged Demon Swordsman",
+  id: "roronoa-zoro",            // the page URL: /shop/roronoa-zoro
+  name: "Roronoa Zoro",
+  series: "One Piece",            // shown under the name; the shop filters by it
+  height: "about 18 cm",          // optional — shown on the card and product page
   photos: {
     printed: ["/photos/winged-swordsman-printed.webp"],
     "hand-painted": ["/photos/winged-swordsman-painted.webp"],
   },
   // price: 45,          // optional — without it the site says "Price on request"
-  // details: [{ label: "Height", value: "about 20 cm" }],  // optional
+  // details: [{ label: "Scale", value: "1/10" }],  // optional extra facts
 }
 ```
 
@@ -111,8 +113,8 @@ category, availability, and **photos per finish**:
 - A product only needs one photo. If someone picks a finish you haven't photographed, the page
   shows the other photo with a note saying what it shows.
 - Picking a finish on the product page swaps to that finish's photos.
-- Names are descriptive on purpose: character and franchise names can't be used commercially
-  without a licence.
+- Figures are named after their characters. Because they are unofficial fan pieces, the footer
+  and every product page carry a short "fan-made, not affiliated" note — keep it.
 
 | `availability` | Label shown | Enquiry button |
 | --- | --- | --- |
