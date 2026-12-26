@@ -5,10 +5,7 @@ import { WhatsAppButton } from "@/components/ui/EnquiryActions";
 import { OTHER_SERIES, seriesList, seriesSlug } from "@/lib/products";
 import { SHOP, enquiryLinks } from "@/lib/shop";
 
-const SOCIALS = [
-  { label: "Instagram", href: "https://instagram.com" },
-  { label: "Printables", href: "https://printables.com" },
-];
+const SOCIALS = [{ label: "Instagram", href: SHOP.instagramUrl }];
 
 /**
  * Footer: brand, shop links, and the full contact block — WhatsApp first, with
@@ -62,6 +59,7 @@ export function Footer() {
             <ul className="mt-3 text-sm sm:mt-4 sm:space-y-1">
               {[
                 { href: "/#services", label: "What we print" },
+                { href: "/custom-print", label: "Custom printing" },
                 { href: "/about", label: "About us" },
                 { href: "/#process", label: "How we print" },
                 { href: "/#finishes", label: "Printed & hand-painted" },
@@ -82,12 +80,32 @@ export function Footer() {
             </WhatsAppButton>
 
             <address className="mt-4 text-sm not-italic text-bone-faint">
-              <a href={links.mailto} className="block w-fit py-1.5 transition-colors hover:text-bone">
+              <a href={links.mailto} className="flex w-fit items-center gap-2 py-1.5 transition-colors hover:text-bone">
+                <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="3" />
+                  <path d="m4 7 8 6 8-6" />
+                </svg>
                 {SHOP.email}
               </a>
               {/* Readable as text too: tel: often does nothing on a desktop. */}
-              <a href={links.tel} className="block w-fit py-1.5 transition-colors hover:text-bone">
+              <a href={links.tel} className="flex w-fit items-center gap-2 py-1.5 transition-colors hover:text-bone">
+                <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5L16 14l4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+                </svg>
                 {SHOP.phoneDisplay}
+              </a>
+              <a
+                href={SHOP.instagramUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="flex w-fit items-center gap-2 py-1.5 transition-colors hover:text-bone"
+              >
+                <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={1.7}>
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+                @{SHOP.instagramHandle}
               </a>
               {/* Optional — shown only once filled in, in lib/shop.ts. */}
               {SHOP.address && <p>{SHOP.address}</p>}

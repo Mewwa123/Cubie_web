@@ -19,6 +19,10 @@ import { useEffect } from "react";
  * without JavaScript. Anything already on screen at that moment is simply
  * shown — it never blinks out and back in. Elements added later (another
  * page, a filtered grid) are picked up by a MutationObserver.
+ *
+ * React owns each element's className, so a re-render (or a live reload while
+ * developing) can wipe the added classes. Anything already revealed is
+ * remembered and gets its classes straight back, so it can never vanish.
  */
 
 const SELECTOR = "[data-reveal]";
@@ -33,6 +37,7 @@ export function ScrollReveal() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const root = document.documentElement;
     const timers = new Set<number>();
+    const revealed = new WeakSet<Element>();
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -40,6 +45,7 @@ export function ScrollReveal() {
           if (!entry.isIntersecting) continue;
           const el = entry.target as HTMLElement;
           io.unobserve(el);
+          revealed.add(el);
           el.classList.add("is-in");
           const steps = el.dataset.reveal === "stagger" ? Math.min(el.children.length, MAX_STAGGER) : 1;
           const id = window.setTimeout(() => {
@@ -49,13 +55,19 @@ export function ScrollReveal() {
           timers.add(id);
         }
       },
-      // Trigger a little before the element's top reaches the bottom edge.
-      { rootMargin: "0px 0px -12% 0px" },
+      // Trigger as soon as the element is just inside the bottom edge, so a
+      // section peeking in below the fold never looks empty.
+      { rootMargin: "0px 0px -4% 0px" },
     );
 
     const prepare = (el: HTMLElement, onLoad: boolean) => {
-      if (el.classList.contains("is-in")) return;
+      // Already shown (e.g. by an earlier run of this effect): just remember it.
+      if (el.classList.contains("is-in")) {
+        revealed.add(el);
+        return;
+      }
       if (onLoad && el.getBoundingClientRect().top < window.innerHeight * 0.88) {
+        revealed.add(el);
         el.classList.add("is-in", "is-done");
         return;
       }
@@ -68,6 +80,11 @@ export function ScrollReveal() {
 
     const mo = new MutationObserver((mutations) => {
       for (const mutation of mutations) {
+        if (mutation.type === "attributes") {
+          const el = mutation.target as HTMLElement;
+          if (revealed.has(el) && !el.classList.contains("is-in")) el.classList.add("is-in", "is-done");
+          continue;
+        }
         for (const node of mutation.addedNodes) {
           if (!(node instanceof HTMLElement)) continue;
           if (node.matches(SELECTOR)) prepare(node, false);
@@ -75,7 +92,12 @@ export function ScrollReveal() {
         }
       }
     });
-    mo.observe(document.body, { childList: true, subtree: true });
+    mo.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class"],
+    });
 
     return () => {
       io.disconnect();

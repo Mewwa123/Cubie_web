@@ -374,3 +374,101 @@ canvas {
     height: 100%;
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Custom Print hero art (components/sections/CustomPrintVisual.tsx)          */
+/* One 7s loop: outline draws, layers print bottom-up, dimensions appear,     */
+/* "Ready", then it fades and starts again.                                    */
+/* -------------------------------------------------------------------------- */
+
+.cp-grid {
+  background-image:
+    linear-gradient(rgba(95, 156, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(95, 156, 255, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+.cp-outline {
+  stroke-dasharray: 1;
+  animation: cp-outline 7s ease-in-out infinite;
+}
+.cp-fill {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: cp-fill 7s linear infinite;
+}
+.cp-nozzle {
+  animation: cp-nozzle 7s linear infinite;
+}
+.cp-dims {
+  animation: cp-dims 7s ease infinite;
+}
+.cp-status-printing {
+  animation: cp-printing 7s ease infinite;
+}
+.cp-status-ready {
+  opacity: 0;
+  animation: cp-ready 7s ease infinite;
+}
+.cp-chip {
+  animation: float 6s ease-in-out infinite;
+}
+.cp-ping {
+  animation: cp-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes cp-outline {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  18%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes cp-fill {
+  0%, 16% { transform: scaleY(0); opacity: 1; }
+  62%, 88% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+@keyframes cp-nozzle {
+  0%, 16% { transform: translateY(0); opacity: 0; }
+  18% { opacity: 1; }
+  62% { transform: translateY(-190px); opacity: 1; }
+  66%, 100% { transform: translateY(-190px); opacity: 0; }
+}
+@keyframes cp-dims {
+  0%, 62% { opacity: 0; }
+  70%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes cp-printing {
+  0%, 62% { opacity: 1; }
+  66%, 96% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes cp-ready {
+  0%, 62% { opacity: 0; }
+  66%, 90% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+@keyframes cp-ping {
+  75%, 100% { transform: scale(2.2); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-outline,
+  .cp-fill,
+  .cp-nozzle,
+  .cp-dims,
+  .cp-chip,
+  .cp-ping,
+  .cp-status-printing,
+  .cp-status-ready {
+    animation: none;
+  }
+  .cp-nozzle,
+  .cp-status-printing {
+    opacity: 0;
+  }
+  .cp-status-ready {
+    opacity: 1;
+  }
+}

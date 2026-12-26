@@ -8,15 +8,18 @@ import { IntentLink } from "@/components/ui/IntentLink";
 import { WorkshopScene } from "@/components/three/dynamic";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { ShuffleStack } from "@/components/motion/ShuffleStack";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ContactBand } from "@/components/sections/ContactBand";
 import { PRODUCTS, cardImage, photographedFinishes } from "@/lib/products";
 import { enquiryLinks, whatsappHref } from "@/lib/shop";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMetadata({
+  title: "About us: 3D printing in Sri Lanka",
   description:
-    "Cubie 3D prints fan-made figures to order, plain or painted by hand, plus custom prints such as vehicle parts and university project pieces.",
-};
+    "Cubie 3D prints figures and collectibles, custom parts such as vehicle parts, and university project accessories to order in Sri Lanka, with hand-painting available.",
+  path: "/about/",
+});
 
 /** The shuffling photo stack beside the intro. The first one starts in front. */
 const HERO_PHOTOS = [
@@ -139,6 +142,17 @@ export default function AboutPage() {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQS.map((faq) => ({
+            "@type": "Question",
+            name: faq.q,
+            acceptedAnswer: { "@type": "Answer", text: faq.a },
+          })),
+        }}
+      />
       {/* ------------------------------- Intro ------------------------------- */}
       <section className="pt-28 pb-16 sm:pb-20 lg:pt-36 lg:pb-24">
         <Container className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">

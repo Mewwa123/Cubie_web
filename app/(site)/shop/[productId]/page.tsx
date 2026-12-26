@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PRODUCTS, cardImage, getProduct } from "@/lib/products";
 import { ProductDetail } from "@/components/sections/ProductDetail";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ productId: string }>;
@@ -20,18 +22,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const image = cardImage(product);
   // e.g. "Roronoa Zoro figure (One Piece)" — how people search for these.
-  const title = product.series ? `${product.name} figure (${product.series})` : product.name;
-  return {
+  const title = product.series
+    ? `${product.name} 3D printed figure (${product.series})`
+    : `${product.name} 3D print`;
+  // Shop links get shared on WhatsApp constantly; with an image the chat
+  // shows a proper preview card instead of a bare URL.
+  return pageMetadata({
     title,
-    description: `${product.tagline} — ${product.description.slice(0, 140)}…`,
-    // Shop links get shared on WhatsApp constantly; with an image the chat
-    // shows a proper preview card instead of a bare URL.
-    openGraph: {
-      title: `${title} · Cubie`,
-      description: product.tagline,
-      images: image ? [{ url: image, alt: product.name }] : [],
-    },
-  };
+    description: `${product.tagline}. ${product.description.slice(0, 110).trim()}… Printed to order in Sri Lanka, plain or hand-painted.`,
+    path: `/shop/${product.id}/`,
+    image,
+    imageAlt: product.name,
+  });
 }
 
 export default async function ProductPage({ params }: PageProps) {
@@ -40,5 +42,16 @@ export default async function ProductPage({ params }: PageProps) {
 
   if (!product) notFound();
 
-  return <ProductDetail product={product} />;
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Shop", path: "/shop/" },
+          { name: product.name, path: `/shop/${product.id}/` },
+        ])}
+      />
+      <ProductDetail product={product} />
+    </>
+  );
 }

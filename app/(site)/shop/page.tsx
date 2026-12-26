@@ -3,13 +3,15 @@ import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ShopBrowser } from "@/components/sections/ShopBrowser";
+import { pageMetadata } from "@/lib/seo";
 import { ContactBand } from "@/components/sections/ContactBand";
 
-export const metadata: Metadata = {
-  title: "Shop",
+export const metadata: Metadata = pageMetadata({
+  title: "Shop 3D printed figures",
   description:
-    "3D printed figures and collectibles, as clean prints or hand-painted. Message us on WhatsApp to order.",
-};
+    "Browse 3D printed anime and game figures from Cubie in Sri Lanka, as clean prints or hand-painted. Message us on WhatsApp to order, or ask about a custom print.",
+  path: "/shop/",
+});
 
 /** The catalogue: a grid of photos, so it loads instantly on any phone. */
 export default function ShopPage() {

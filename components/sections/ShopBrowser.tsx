@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ProductGrid } from "@/components/ui/ProductGrid";
+import { Select } from "@/components/ui/Select";
 import {
   OTHER_SERIES,
   PRODUCTS,
@@ -118,29 +119,10 @@ export function ShopBrowser() {
           {products.length} {products.length === 1 ? "piece" : "pieces"}
         </p>
 
-        <label className="flex items-center gap-2.5 text-sm text-bone-faint">
-          Sort by
-          <span className="relative">
-            <select
-              value={sort}
-              onChange={(e) => setSort(e.target.value as Sort)}
-              className="h-10 cursor-pointer appearance-none rounded-full bg-white/[0.06] pr-9 pl-4 text-sm text-bone transition-colors hover:bg-white/[0.1] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              {SORTS.map((option) => (
-                <option key={option.id} value={option.id} className="bg-charcoal">
-                  {option.label}
-                </option>
-              ))}
-            </select>
-            <svg
-              aria-hidden
-              viewBox="0 0 16 16"
-              className="pointer-events-none absolute top-1/2 right-3.5 h-3.5 w-3.5 -translate-y-1/2 text-bone-dim"
-            >
-              <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </span>
-        </label>
+        <div className="flex items-center gap-2.5 text-sm text-bone-faint">
+          <span aria-hidden>Sort by</span>
+          <Select label="Sort by" value={sort} options={SORTS} onChange={setSort} />
+        </div>
       </div>
 
       <ProductGrid products={products} className="mt-6" />

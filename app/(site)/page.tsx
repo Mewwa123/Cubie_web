@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/seo/JsonLd";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { Hero } from "@/components/sections/Hero";
 import { ScrollStatement } from "@/components/sections/ScrollStatement";
 import { ServicesSection } from "@/components/sections/ServicesSection";
@@ -18,6 +20,7 @@ import { ContactBand } from "@/components/sections/ContactBand";
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       <Hero />
       <ScrollStatement />
       <ServicesSection />

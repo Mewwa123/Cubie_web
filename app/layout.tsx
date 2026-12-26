@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
+import { SEO_DESCRIPTION } from "@/lib/seo";
 import { SHOP } from "@/lib/shop";
 
 /**
@@ -28,20 +29,43 @@ const inter = Inter({
   display: "swap",
 });
 
+const DEFAULT_TITLE = "Cubie | 3D Printing in Sri Lanka: Figures, Custom Parts & Projects";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SHOP.siteUrl),
   title: {
-    default: "Cubie — 3D printed objects, one layer at a time",
+    default: DEFAULT_TITLE,
     template: "%s · Cubie",
   },
-  description:
-    "3D printed figures, collectibles and custom parts, from vehicle parts to university project pieces. Figures as clean prints or hand-painted. Message us on WhatsApp to order.",
-  keywords: ["3D printing", "custom 3D printing", "3D printed figures", "3D printed vehicle parts", "university project 3D printing", "hand-painted figures", "3D printed gifts"],
+  description: SEO_DESCRIPTION,
+  applicationName: "Cubie",
+  keywords: [
+    "3D printing Sri Lanka",
+    "3D printing service",
+    "custom 3D printing",
+    "3D printed figures",
+    "anime figures Sri Lanka",
+    "3D printed vehicle parts",
+    "university project 3D printing",
+    "hand-painted figures",
+    "3D printed gifts",
+  ],
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
   openGraph: {
-    title: "Cubie — 3D printed objects, one layer at a time",
-    description:
-      "3D printed figures, collectibles and custom parts, made to order.",
     type: "website",
+    siteName: "Cubie",
+    locale: "en_LK",
+    title: DEFAULT_TITLE,
+    description: SEO_DESCRIPTION,
+    url: "/",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Cubie: 3D printing in Sri Lanka" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: SEO_DESCRIPTION,
+    images: ["/og.jpg"],
   },
 };
 

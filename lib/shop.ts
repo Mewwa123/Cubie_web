@@ -27,6 +27,8 @@ export const SHOP = {
   phoneDisplay: "+94 76 799 1148",
 
   email: "cubiecreations3d@gmail.com",
+  instagramHandle: "cubiecreations3d",
+  instagramUrl: "https://www.instagram.com/cubiecreations3d/",
   /** Optional. Leave empty to hide it everywhere; fill in to show it in the footer. */
   address: "",
   /** Optional, as above. */

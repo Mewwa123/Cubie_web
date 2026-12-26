@@ -44,8 +44,8 @@ const SERVICES: Service[] = [
     title: "Custom prints",
     body: "Anything else you need made: replacement parts, practical fixes, personalised gifts and one-offs.",
     examples: ["Replacement parts", "Organisers", "Name plates", "Gifts"],
-    cta: "Ask about a custom print",
-    message: "Hi Cubie! I'd like to ask about a custom print.",
+    cta: "See custom printing",
+    href: "/custom-print",
   },
   {
     icon: "brush",

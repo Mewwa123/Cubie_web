@@ -187,7 +187,13 @@ export const PRODUCTS: Product[] = [
       "A captain in a long black coat holding a straw hat, with patterned trousers and boots. Hand-painted, with gold detail picked out on the trousers.",
     category: "anime",
     availability: "made-to-order",
-    photos: { "hand-painted": ["/photos/red-haired-captain.webp", "/photos/painted-collection.webp"] },
+    photos: {
+      "hand-painted": [
+        "/photos/red-haired-captain-1.webp",
+        "/photos/red-haired-captain-2.webp",
+        "/photos/red-haired-captain-3.webp",
+      ],
+    },
     featured: true,
   },
   {
@@ -199,7 +205,9 @@ export const PRODUCTS: Product[] = [
       "A tall standing figure in a bold puffer jacket, beanie and round goggles, arms crossed. Hand-painted with bright, saturated tones that make it a real shelf centrepiece.",
     category: "gaming",
     availability: "made-to-order",
-    photos: { "hand-painted": ["/photos/yellow-jacket-agent.webp", "/photos/painted-collection.webp"] },
+    photos: {
+      "hand-painted": ["/photos/yellow-jacket-agent-1.webp", "/photos/yellow-jacket-agent-2.webp"],
+    },
   },
   {
     id: "gyro-zeppeli",
@@ -226,7 +234,7 @@ export const PRODUCTS: Product[] = [
       "A walking robot turret with a chunky cannon body on four mechanical legs. Hand-painted in dark metal tones with bright accents.",
     category: "gaming",
     availability: "made-to-order",
-    photos: { "hand-painted": ["/photos/robot-turret.webp", "/photos/painted-collection.webp"] },
+    photos: { "hand-painted": ["/photos/robot-turret-1.webp"] },
   },
 ];
 

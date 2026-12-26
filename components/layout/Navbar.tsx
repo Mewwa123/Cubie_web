@@ -11,6 +11,8 @@ import { enquiryLinks } from "@/lib/shop";
 
 const LINKS = [
   { href: "/shop", label: "Shop" },
+  { href: "/#services", label: "Services" },
+  { href: "/custom-print", label: "Custom Print" },
   { href: "/about", label: "About" },
 ];
 
@@ -62,12 +64,15 @@ export function Navbar() {
             <Logo preload height={36} />
           </Link>
 
-          <nav className="hidden items-center gap-8 sm:flex" aria-label="Main">
+          <nav className="hidden items-center gap-7 md:flex lg:gap-8" aria-label="Main">
             {LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
+                // A mouse click leaves the link focused, and Chrome then shows
+                // the keyboard focus ring if a key is pressed (e.g. to scroll).
+                onClick={(e) => e.detail > 0 && e.currentTarget.blur()}
                 className={`text-sm transition-colors duration-200 ${
                   isActive(link.href) ? "text-bone" : "text-bone-dim hover:text-bone"
                 }`}
@@ -78,10 +83,10 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
-            {/* Wrapped rather than given `hidden sm:inline-flex` directly: the
+            {/* Wrapped rather than given `hidden md:inline-flex` directly: the
                 button already carries `inline-flex`, and Tailwind emits it
                 after `hidden`, so a utility on the element itself would lose. */}
-            <span className="hidden sm:block">
+            <span className="hidden md:block">
               <WhatsAppButton href={whatsapp} size="sm">
                 WhatsApp us
               </WhatsAppButton>
@@ -90,7 +95,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
-              className="-mr-2 inline-flex h-11 w-11 items-center justify-center text-bone active:scale-95 sm:hidden"
+              className="-mr-2 inline-flex h-11 w-11 items-center justify-center text-bone active:scale-95 md:hidden"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -109,7 +114,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-void/95 backdrop-blur-xl sm:hidden"
+            className="fixed inset-0 z-40 bg-void/95 backdrop-blur-xl md:hidden"
           >
             <Container className="flex h-full flex-col pt-24 pb-10">
               <nav className="flex flex-col gap-1" aria-label="Mobile">
