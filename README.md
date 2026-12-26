@@ -117,6 +117,12 @@ The smaller copies and blur previews are made automatically during the build.
 If a save leaves a product broken (for example no name, or a URL name with spaces), the build
 stops and the live site keeps the previous version. The error shows in the repo's **Actions** tab.
 
+**Updating Sveltia:** the admin page loads one locked, checked version of Sveltia CMS
+(`public/admin/index.html`). To move to a newer one, change the version in the script URL and
+replace the `integrity` fingerprint with the new file's, e.g.
+`curl -sL https://unpkg.com/@sveltia/cms@X.Y.Z/dist/sveltia-cms.js | openssl dgst -sha384 -binary | openssl base64 -A`
+(prefix the result with `sha384-`). A wrong fingerprint stops the admin page from loading, by design.
+
 ### The product files
 
 Each product is one JSON file in [`content/products/`](content/products), and can also be

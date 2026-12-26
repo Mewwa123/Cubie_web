@@ -12,6 +12,16 @@
       Edits are saved straight to the GitHub repo; GitHub then rebuilds the
       site, so changes go live about 1–2 minutes after saving.
     -->
-    <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <!--
+      Locked to one checked version of Sveltia CMS. "integrity" is a fingerprint
+      of that exact file: if what unpkg serves ever differs by a single byte, the
+      browser refuses to run it. To update, change the version in the URL and
+      replace the fingerprint (see README → "Admin page" → "Updating Sveltia").
+    -->
+    <script
+      src="https://unpkg.com/@sveltia/cms@5.24.0/dist/sveltia-cms.js"
+      integrity="sha384-e2J6UYId/LOXGD/6Kz/rODVfaF+nCWaocdoo8pTVXwieeMlQT33T8jKvQglOpg6O"
+      crossorigin="anonymous"
+    ></script>
   </body>
 </html>
