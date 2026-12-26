@@ -1,0 +1,17 @@
+{
+  "id": "gyro-zeppeli",
+  "name": "Gyro Zeppeli",
+  "series": "JoJo’s Bizarre Adventure",
+  "tagline": "Hat, cape and a relaxed pose",
+  "description": "A figure perched on a rock in a wide-brimmed hat and flowing cape, gloves and boots picked out by hand. A great piece for a shelf edge.",
+  "category": "anime",
+  "availability": "made-to-order",
+  "handPaintedPhotos": [
+    "/photos/seated-gunslinger-1.webp",
+    "/photos/seated-gunslinger-2.webp",
+    "/photos/seated-gunslinger-3.webp"
+  ],
+  "printedPhotos": [],
+  "featured": false,
+  "order": 70
+}

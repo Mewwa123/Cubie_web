@@ -1,0 +1,15 @@
+{
+  "id": "jett",
+  "name": "Jett",
+  "series": "Valorant",
+  "tagline": "A blade hovering above her hand",
+  "description": "A tactical agent mid-pose, a throwing blade suspended above her open hand and a rifle at her side. Shown here as a printed piece with a dry-brushed metallic finish that picks out every fold. Also available fully hand-painted.",
+  "category": "gaming",
+  "availability": "made-to-order",
+  "handPaintedPhotos": [],
+  "printedPhotos": [
+    "/photos/blade-agent-printed.webp"
+  ],
+  "featured": true,
+  "order": 20
+}

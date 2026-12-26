@@ -13,10 +13,13 @@ export default function imageLoader({ src, width }: { src: string; width: number
   // Statically imported images (e.g. the navbar logo) already carry the base.
   const path = base && src.startsWith(`${base}/`) ? src.slice(base.length) : src;
 
-  if (path.startsWith("/photos/") && path.endsWith(".webp")) {
+  const photo = path.match(/^(\/photos\/.+)\.(webp|jpe?g|png)$/i);
+  if (photo) {
     const fit = PHOTO_WIDTHS.find((w) => width <= w);
-    if (fit) return `${base}${path.replace(/\.webp$/, `-${fit}.webp`)}`;
-    // Wider than every copy: the original (up to 1200px) is served as-is.
+    if (fit) return `${base}${photo[1]}-${fit}.webp`;
+    // Wider than every copy: a WebP original (up to 1200px) is served as-is;
+    // a JPG/PNG (e.g. uploaded through the admin) has a 1200px WebP made for it.
+    if (photo[2].toLowerCase() !== "webp") return `${base}${photo[1]}-1200.webp`;
   }
 
   // The host ignores the query; it keeps srcset entries distinct (and tells

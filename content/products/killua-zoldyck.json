@@ -1,0 +1,18 @@
+{
+  "id": "killua-zoldyck",
+  "name": "Killua Zoldyck",
+  "series": "Hunter × Hunter",
+  "tagline": "Hands in pockets, a leaning cross behind",
+  "description": "A relaxed standing figure with spiky white hair, hands tucked in his pockets, on a rocky graveyard base with a leaning cross and a cracked headstone. Hand-painted, with the hair texture, layered clothing and chunky shoes picked out brush by brush.",
+  "category": "anime",
+  "availability": "made-to-order",
+  "handPaintedPhotos": [
+    "/photos/white-haired-boy-2.webp",
+    "/photos/white-haired-boy-1.webp",
+    "/photos/white-haired-boy-3.webp",
+    "/photos/white-haired-boy-4.webp"
+  ],
+  "printedPhotos": [],
+  "featured": false,
+  "order": 40
+}

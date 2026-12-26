@@ -1,0 +1,21 @@
+{
+  "id": "asta",
+  "name": "Asta (Devil Union)",
+  "series": "Black Clover",
+  "tagline": "Torn wings, horns and a giant sword",
+  "description": "A dramatic battle pose with jagged wings, flame-like trails and an oversized sword planted in a rocky base. Packed with fine detail — every wing edge and flame curl prints crisp. Choose it as a clean print, or hand-painted with deep reds and blacks on the wings and a weathered finish on the blade.",
+  "category": "anime",
+  "availability": "made-to-order",
+  "handPaintedPhotos": [
+    "/photos/winged-swordsman-1.webp",
+    "/photos/winged-swordsman-3.webp",
+    "/photos/winged-swordsman-4.webp",
+    "/photos/winged-swordsman-2.webp"
+  ],
+  "printedPhotos": [
+    "/photos/winged-swordsman-printed.webp"
+  ],
+  "image": "/photos/winged-swordsman-1.webp",
+  "featured": true,
+  "order": 10
+}

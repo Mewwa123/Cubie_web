@@ -1,0 +1,18 @@
+{
+  "id": "caraxes",
+  "name": "Caraxes",
+  "series": "House of the Dragon",
+  "tagline": "Wings raised, roaring on a rock",
+  "description": "A long-necked red dragon rearing up on a rocky base, wings spread wide and tail curled down the stone. Hand-painted in deep reds and black, with a dragon crest on the base.",
+  "category": "fantasy",
+  "availability": "made-to-order",
+  "handPaintedPhotos": [
+    "/photos/red-dragon-1.webp",
+    "/photos/red-dragon-2.webp",
+    "/photos/red-dragon-3.webp",
+    "/photos/red-dragon-4.webp"
+  ],
+  "printedPhotos": [],
+  "featured": false,
+  "order": 100
+}

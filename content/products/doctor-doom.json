@@ -1,0 +1,17 @@
+{
+  "id": "doctor-doom",
+  "name": "Doctor Doom",
+  "series": "Marvel",
+  "tagline": "Skull raised high over a broken helmet",
+  "description": "Doom in his hooded, torn and wind-swept green cloak, holding a skull and spine aloft over a broken golden helmet on a rocky battlefield base. Hand-painted in metallic silver, deep green and gold, with red weathering.",
+  "category": "fantasy",
+  "availability": "made-to-order",
+  "handPaintedPhotos": [
+    "/photos/doctor-doom-1.webp",
+    "/photos/doctor-doom-2.webp",
+    "/photos/doctor-doom-3.webp"
+  ],
+  "printedPhotos": [],
+  "featured": false,
+  "order": 110
+}

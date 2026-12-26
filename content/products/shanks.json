@@ -1,0 +1,17 @@
+{
+  "id": "shanks",
+  "name": "Shanks",
+  "series": "One Piece",
+  "tagline": "Long coat, open shirt, hat in hand",
+  "description": "A captain in a long black coat holding a straw hat, with patterned trousers and boots. Hand-painted, with gold detail picked out on the trousers.",
+  "category": "anime",
+  "availability": "made-to-order",
+  "handPaintedPhotos": [
+    "/photos/red-haired-captain-1.webp",
+    "/photos/red-haired-captain-2.webp",
+    "/photos/red-haired-captain-3.webp"
+  ],
+  "printedPhotos": [],
+  "featured": true,
+  "order": 50
+}

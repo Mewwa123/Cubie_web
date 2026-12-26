@@ -1,0 +1,18 @@
+{
+  "id": "akaza",
+  "name": "Akaza",
+  "series": "Demon Slayer",
+  "tagline": "Fighting stance, wrapped in a blue swirl",
+  "description": "A fighter in a red vest and white trousers, fists raised in his fighting stance, with blue markings painted across his body. A swirling blue wave rises around him from the base. Hand-painted.",
+  "category": "anime",
+  "availability": "made-to-order",
+  "handPaintedPhotos": [
+    "/photos/akaza-1.webp",
+    "/photos/akaza-2.webp",
+    "/photos/akaza-3.webp",
+    "/photos/akaza-4.webp"
+  ],
+  "printedPhotos": [],
+  "featured": false,
+  "order": 90
+}

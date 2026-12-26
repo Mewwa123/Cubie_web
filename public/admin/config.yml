@@ -1,0 +1,135 @@
+# Cubie admin (Sveltia CMS), opened at <site>/admin/.
+# Saving commits to GitHub; the deploy workflow rebuilds the site (1–2 min).
+# Sign in with a GitHub fine-grained access token for Mewwa123/Cubie_web
+# with "Contents: Read and write" (see README → "Admin page").
+
+backend:
+  name: github
+  repo: Mewwa123/Cubie_web
+  branch: main
+  auth_methods: [token]
+
+media_folder: public/photos
+public_folder: /photos
+
+# Photos are converted to WebP and scaled down in the browser before upload,
+# so a phone photo of several MB arrives as a ~150 KB file. The build then
+# makes the smaller copies and blur previews (scripts/photo-variants.mjs).
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 80
+          width: 1200
+          height: 1600
+
+collections:
+  - name: products
+    label: Products
+    label_singular: Product
+    description: Everything in the shop. Saved products go live about 1–2 minutes later.
+    folder: content/products
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: "{{fields.id}}"
+    identifier_field: name
+    sortable_fields: [order, name]
+    fields:
+      - name: name
+        label: Name
+        widget: string
+        hint: "The character or product name, e.g. Roronoa Zoro."
+      - name: id
+        label: URL name
+        widget: string
+        hint: "Used in the web address, e.g. roronoa-zoro → /shop/roronoa-zoro/. Lowercase letters, numbers and dashes. Don't change it once the product is live, or old links stop working."
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, numbers and dashes only, e.g. roronoa-zoro']
+      - name: series
+        label: Series
+        widget: string
+        required: false
+        hint: "e.g. One Piece. Drives the shop's series filter. Leave empty to list it under Other."
+      - name: tagline
+        label: Tagline
+        widget: string
+        hint: "One short line shown under the name, e.g. Three swords, mid-swing."
+      - name: description
+        label: Description
+        widget: text
+      - name: category
+        label: Category
+        widget: select
+        default: anime
+        options:
+          - { label: "Anime figure", value: anime }
+          - { label: "Game figure", value: gaming }
+          - { label: "Fantasy figure", value: fantasy }
+          - { label: "Accessory", value: accessory }
+      - name: availability
+        label: Availability
+        widget: select
+        default: made-to-order
+        options:
+          - { label: "Made to order", value: made-to-order }
+          - { label: "In stock", value: in-stock }
+          - { label: "Sold out", value: sold-out }
+      - name: height
+        label: Height
+        widget: string
+        required: false
+        hint: "e.g. about 18 cm. Leave empty if unknown."
+      - name: pricePrinted
+        label: Price, 3D printed (LKR)
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+        hint: "Whole rupees, e.g. 4500. Leave empty to show Price on request."
+      - name: pricePainted
+        label: Price, hand-painted (LKR)
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+        hint: "Whole rupees, e.g. 9500. Leave empty to show Price on request."
+      - name: handPaintedPhotos
+        label: Hand-painted photos
+        widget: list
+        required: false
+        hint: "The first photo is the main one. Upright (portrait) photos look best."
+        field: { name: photo, label: Photo, widget: image }
+      - name: printedPhotos
+        label: 3D printed photos
+        widget: list
+        required: false
+        hint: "Photos of the plain, unpainted print, if you have any."
+        field: { name: photo, label: Photo, widget: image }
+      - name: image
+        label: Shop card photo
+        widget: image
+        required: false
+        hint: "Optional. Leave empty to use the first photo."
+      - name: details
+        label: Extra details
+        widget: list
+        required: false
+        hint: "Optional facts for the product page, e.g. Base: rock diorama."
+        fields:
+          - { name: label, label: Label, widget: string }
+          - { name: value, label: Value, widget: string }
+      - name: featured
+        label: Show on the home page
+        widget: boolean
+        default: false
+        hint: "The home page shows these under Popular figures. Four looks best."
+      - name: order
+        label: Position in the shop
+        widget: number
+        value_type: int
+        default: 1000
+        hint: "Lower numbers come first (10, 20, 30…). New products go at the end."

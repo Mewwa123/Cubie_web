@@ -91,28 +91,66 @@ picks up the change.
 
 ## Editing the catalogue
 
-Products live in [`lib/products.ts`](lib/products.ts). Each one has a name, tagline, description,
-series, category, availability, and **photos per finish**:
+### Admin page (no code needed)
 
-```ts
+Products can be added and edited from **`/admin`** on the live site
+(https://mewwa123.github.io/Cubie_web/admin/), using [Sveltia CMS](https://github.com/sveltia/sveltia-cms).
+There's no backend: saving commits the change to this GitHub repo, and the deploy workflow
+rebuilds the site, so it's live about **1–2 minutes** later.
+
+**One-time sign-in setup**
+
+1. On GitHub: profile picture → **Settings → Developer settings → Personal access tokens →
+   Fine-grained tokens → Generate new token**.
+2. Name it e.g. "Cubie admin", choose an expiry, and under **Repository access** pick
+   **Only select repositories → Mewwa123/Cubie_web**.
+3. Under **Permissions → Repository permissions**, set **Contents** to **Read and write**.
+4. Generate it, copy the token, open `/admin`, choose **Sign In Using Access Token** and paste it.
+   The browser remembers it. Treat the token like a password; if it leaks, delete it on GitHub.
+
+Anyone else who should edit products needs write access to the repo and their own token.
+
+**Adding a product:** Products → **New product**, fill in the form, add photos (upright phone
+photos are fine: they're converted to WebP and scaled down before upload), then **Save**.
+The smaller copies and blur previews are made automatically during the build.
+
+If a save leaves a product broken (for example no name, or a URL name with spaces), the build
+stops and the live site keeps the previous version. The error shows in the repo's **Actions** tab.
+
+### The product files
+
+Each product is one JSON file in [`content/products/`](content/products), and can also be
+edited by hand:
+
+```json
 {
-  id: "roronoa-zoro",            // the page URL: /shop/roronoa-zoro
-  name: "Roronoa Zoro",
-  series: "One Piece",            // shown under the name; the shop filters by it
-  height: "about 18 cm",          // optional — shown on the card and product page
-  photos: {
-    printed: ["/photos/winged-swordsman-printed.webp"],
-    "hand-painted": ["/photos/winged-swordsman-painted.webp"],
-  },
-  // price: 45,          // optional — without it the site says "Price on request"
-  // details: [{ label: "Scale", value: "1/10" }],  // optional extra facts
+  "id": "roronoa-zoro",
+  "name": "Roronoa Zoro",
+  "series": "One Piece",
+  "tagline": "Three swords, mid-swing",
+  "description": "…",
+  "category": "anime",
+  "availability": "made-to-order",
+  "height": "about 18 cm",
+  "pricePrinted": 4500,
+  "pricePainted": 9500,
+  "handPaintedPhotos": ["/photos/green-haired-swordsman-1.webp"],
+  "printedPhotos": [],
+  "featured": true,
+  "order": 30
 }
 ```
 
-- Put photos in `public/photos/` (WebP or JPG, around 1200 px on the long side is plenty).
+- `id` is the page URL (`/shop/roronoa-zoro/`); `order` sets the position in the shop (lower first).
+- Prices are optional, in LKR; without one the site says "Price on request".
+- `category`: `anime`, `gaming`, `fantasy` or `accessory`. Optional: `image` (shop card
+  photo), `details` (`[{ "label": "Base", "value": "Rock diorama" }]`).
+- [`scripts/build-products.mjs`](scripts/build-products.mjs) (`npm run products`) checks the
+  files and writes `lib/products.data.json`, which the site reads. It runs before every
+  `npm run dev` and build, so don't edit that file directly. Types and helpers stay in
+  [`lib/products.ts`](lib/products.ts).
 - A product only needs one photo. If someone picks a finish you haven't photographed, the page
   shows the other photo with a note saying what it shows.
-- Picking a finish on the product page swaps to that finish's photos.
 - Figures are named after their characters. Because they are unofficial fan pieces, the footer
   and every product page carry a short "fan-made, not affiliated" note — keep it.
 
@@ -194,18 +232,22 @@ components/
 └─ sections/                # page sections
 lib/
 ├─ shop.ts                  # ← shop details and contact links
-├─ products.ts              # ← the catalogue
+├─ products.ts              # catalogue types and helpers
+├─ products.data.json       # generated from content/products/ — don't edit
 ├─ materials.ts             # filaments (and the 3D models' default colour)
 └─ quality.tsx              # 3D quality levels
 public/models/              # drop .glb files here
+public/admin/               # the /admin page (Sveltia CMS) and its config.yml
+content/products/           # ← the catalogue, one JSON file per product
 ```
 
 ## Scripts
 
 ```bash
-npm run dev      # development server
-npm run build    # static build into out/
+npm run dev      # development server (prepares products and photos first)
+npm run build    # static build into out/ (same preparation first)
 npm run lint     # eslint
+npm run content  # products + photos only: build-products, then photo-variants
 ```
 
 ## Hosting (GitHub Pages)

@@ -1,0 +1,14 @@
+{
+  "id": "robot-turret",
+  "name": "Robot Turret",
+  "tagline": "Four legs and a cannon",
+  "description": "A walking robot turret with a chunky cannon body on four mechanical legs. Hand-painted in dark metal tones with bright accents.",
+  "category": "gaming",
+  "availability": "made-to-order",
+  "handPaintedPhotos": [
+    "/photos/robot-turret-1.webp"
+  ],
+  "printedPhotos": [],
+  "featured": false,
+  "order": 80
+}

@@ -29,6 +29,11 @@ jobs:
 
       - run: npm ci
 
+      # Product list from content/products/ (edited through /admin), plus the
+      # smaller copies and blur previews for any new photos.
+      - name: Prepare products and photos
+        run: npm run content
+
       - name: Build static site
         run: npx next build
         env:

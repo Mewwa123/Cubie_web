@@ -1,0 +1,16 @@
+{
+  "id": "killjoy",
+  "name": "Killjoy",
+  "series": "Valorant",
+  "tagline": "Beanie, goggles and a puffer jacket",
+  "description": "A tall standing figure in a bold puffer jacket, beanie and round goggles, arms crossed. Hand-painted with bright, saturated tones that make it a real shelf centrepiece.",
+  "category": "gaming",
+  "availability": "made-to-order",
+  "handPaintedPhotos": [
+    "/photos/yellow-jacket-agent-1.webp",
+    "/photos/yellow-jacket-agent-2.webp"
+  ],
+  "printedPhotos": [],
+  "featured": false,
+  "order": 60
+}

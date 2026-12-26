@@ -1,0 +1,19 @@
+{
+  "id": "roronoa-zoro",
+  "name": "Roronoa Zoro",
+  "series": "One Piece",
+  "tagline": "Blade over the shoulder, waves at his feet",
+  "description": "A swordsman resting his blade across his shoulders, long coat flowing over a crashing-wave base. Hand-painted with skin tones, a deep green coat and a purple wave base.",
+  "category": "anime",
+  "availability": "made-to-order",
+  "handPaintedPhotos": [
+    "/photos/green-haired-swordsman-1.webp",
+    "/photos/green-haired-swordsman-2.webp",
+    "/photos/green-haired-swordsman-3.webp",
+    "/photos/green-haired-swordsman-4.webp",
+    "/photos/green-haired-swordsman-5.webp"
+  ],
+  "printedPhotos": [],
+  "featured": true,
+  "order": 30
+}

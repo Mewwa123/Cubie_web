@@ -1,0 +1,15 @@
+{
+  "id": "oni-mask-controller-stand",
+  "name": "Oni Mask Controller Stand",
+  "tagline": "A demon mask that holds your controller",
+  "description": "A red oni mask with white tusks and fangs, biting down on a katana, that doubles as a stand for a game controller. Hand-painted, with a gold guard on the sword.",
+  "category": "accessory",
+  "availability": "made-to-order",
+  "handPaintedPhotos": [
+    "/photos/oni-mask-stand-2.webp",
+    "/photos/oni-mask-stand-1.webp"
+  ],
+  "printedPhotos": [],
+  "featured": false,
+  "order": 120
+}
