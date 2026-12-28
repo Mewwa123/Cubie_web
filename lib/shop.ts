@@ -39,7 +39,7 @@ export const SHOP = {
    * rather than `window.location`, so the generated href is identical on the
    * server and the client and hydration stays quiet.
    */
-  siteUrl: "https://mewwa123.github.io/Cubie_web",
+  siteUrl: "https://cubie.lk",
 } as const;
 
 /* -------------------------------------------------------------------------- */

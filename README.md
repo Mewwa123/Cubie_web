@@ -23,7 +23,7 @@ export const SHOP = {
   email: "cubiecreations3d@gmail.com",
   address: "", // optional — shown in the footer once filled in
   hours: "",   // optional
-  siteUrl: "https://mewwa123.github.io/Cubie_web",
+  siteUrl: "https://cubie.lk",
 };
 ```
 
@@ -94,7 +94,7 @@ picks up the change.
 ### Admin page (no code needed)
 
 Products can be added and edited from **`/admin`** on the live site
-(https://mewwa123.github.io/Cubie_web/admin/), using [Sveltia CMS](https://github.com/sveltia/sveltia-cms).
+(https://cubie.lk/admin/), using [Sveltia CMS](https://github.com/sveltia/sveltia-cms).
 There's no backend: saving commits the change to this GitHub repo, and the deploy workflow
 rebuilds the site, so it's live about **1–2 minutes** later.
 

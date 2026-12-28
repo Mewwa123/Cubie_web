@@ -35,10 +35,9 @@ jobs:
         run: npm run content
 
       - name: Build static site
+        # Served from the root of https://cubie.lk (custom domain set in
+        # repo Settings → Pages), so no base path is needed.
         run: npx next build
-        env:
-          # The site is served from https://<user>.github.io/<repo>/
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
