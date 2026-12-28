@@ -17,9 +17,9 @@ Every contact link on the site comes from one file, [`lib/shop.ts`](lib/shop.ts)
 
 ```ts
 export const SHOP = {
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "94767991148",
-  phoneE164: "+94767991148",
-  phoneDisplay: "+94 76 799 1148",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "94784373392",
+  phoneE164: "+94784373392",
+  phoneDisplay: "+94 78 437 3392",
   email: "cubiecreations3d@gmail.com",
   address: "", // optional — shown in the footer once filled in
   hours: "",   // optional
@@ -78,7 +78,7 @@ A `wa.me` link always loads, but a desktop visitor who isn't signed in to WhatsA
 QR-code login screen. Someone with no WhatsApp account has no way to continue from there. So the
 WhatsApp button never appears alone where it matters. Directly under it is a short line:
 
-> No WhatsApp? **Email us** or call **+94 76 799 1148**
+> No WhatsApp? **Email us** or call **+94 78 437 3392**
 
 The email link carries the same product, material and finish details.
 [`components/ui/EnquiryActions.tsx`](components/ui/EnquiryActions.tsx) builds this block, and

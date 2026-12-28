@@ -19,12 +19,12 @@ export const SHOP = {
    *
    * Can be overridden with NEXT_PUBLIC_WHATSAPP_NUMBER in .env.local.
    */
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "94767991148",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "94784373392",
 
   /** For tel: links. */
-  phoneE164: "+94767991148",
+  phoneE164: "+94784373392",
   /** Shown as readable, selectable text — tel: often does nothing on a laptop. */
-  phoneDisplay: "+94 76 799 1148",
+  phoneDisplay: "+94 78 437 3392",
 
   email: "cubiecreations3d@gmail.com",
   instagramHandle: "cubiecreations3d",
