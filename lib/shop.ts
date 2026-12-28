@@ -40,6 +40,8 @@ export const SHOP = {
    * server and the client and hydration stays quiet.
    */
   siteUrl: "https://cubie.lk",
+  /** Google Analytics 4 measurement ID (analytics.google.com → Admin → Data streams). */
+  gaId: "G-E2FW6KCKR4",
 } as const;
 
 /* -------------------------------------------------------------------------- */

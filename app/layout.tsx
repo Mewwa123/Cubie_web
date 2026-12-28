@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Providers } from "./providers";
 import { SEO_DESCRIPTION } from "@/lib/seo";
 import { SHOP } from "@/lib/shop";
@@ -85,6 +86,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh antialiased">
         <Providers>{children}</Providers>
       </body>
+      {/* Google Analytics: production builds only, so local testing isn't counted.
+          Loads after the page is interactive. */}
+      {process.env.NODE_ENV === "production" && <GoogleAnalytics gaId={SHOP.gaId} />}
     </html>
   );
 }
